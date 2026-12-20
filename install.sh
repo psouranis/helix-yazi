@@ -26,8 +26,9 @@ Darwin)
     export PATH
     echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
     "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
-    "$brew" install rust-analyzer pyright ruff gopls
+    "$brew" install rust-analyzer pyright ruff gopls shellcheck
     "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server marksman
+    "$brew" install golangci-lint golangci-lint-langserver
     "$brew" install --cask font-symbols-only-nerd-font
     ;;
 Linux)
@@ -51,11 +52,12 @@ Linux)
     for cmd in rust-analyzer pyright ruff gopls \
         typescript-language-server vscode-json-language-server \
         vscode-css-language-server vscode-html-language-server \
-        yaml-language-server bash-language-server taplo lua-language-server marksman; do
+        yaml-language-server bash-language-server taplo lua-language-server marksman \
+        golangci-lint golangci-lint-langserver shellcheck; do
         command -v "$cmd" >/dev/null 2>&1 || lsp="$lsp $cmd"
     done
     if [ -n "$lsp" ]; then
-        echo "Note: language servers not found:$lsp (Helix LSP features need them on PATH; check with 'hx --health <language>')."
+        echo "Note: language servers/linters not found:$lsp (Helix LSP features need them on PATH; check with 'hx --health <language>')."
     fi
     if command -v fc-list >/dev/null 2>&1 && ! fc-list 2>/dev/null | grep -qi 'Symbols Nerd Font'; then
         echo "Note: install the Symbols Nerd Font (ryanoasis/nerd-fonts) for Yazi's icons."

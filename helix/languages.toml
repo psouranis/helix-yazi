@@ -16,6 +16,7 @@ auto-format = true
 
 [[language]]
 name = "go"
+language-servers = ["gopls", "golangci-lint-lsp"]
 auto-format = true
 
 [[language]]
@@ -85,3 +86,7 @@ name = "markdown"
 language-servers = ["marksman"]
 soft-wrap.wrap-at-text-width = true
 text-width = 80
+
+# ShellCheck linting for Bash (bash-language-server).
+[language-server.bash-language-server.config]
+shellcheckPath = "shellcheck"

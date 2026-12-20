@@ -12,6 +12,7 @@ Code    F2 rename symbol | F12 go to definition | g d definition | F8 next diagn
 
 Edit    i insert | a append | d delete | c change | y yank | p paste | u / U undo / redo
         x select line | % select all | s select regex | C duplicate cursor next line
+        C-backspace / C-del  delete word back / forward (insert)
 
 Menus   Press a prefix and pause for bottom-right hints: Space  g  m  [  ]  z  Z
         Space w  windows: v / s split, h / j / k / l move, q close, o only

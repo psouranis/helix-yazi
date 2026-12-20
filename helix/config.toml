@@ -62,7 +62,15 @@ F2 = "rename_symbol"                         # Rename symbol (VSCode F2; needs L
 F4 = ":sh cat ~/.config/helix/keys.txt"      # quick Helix key hints popup (helix/keys.txt)
 # VSCode-friendly shortcuts (normal mode)
 C-p = "file_picker"                          # Quick Open
-C-f = ["select_all", "select_regex"]         # Select all occurrences of text
+C-f = [                                      # Select all occurrences of the word under cursor
+  "move_next_word_start",
+  "move_prev_word_start",
+  "collapse_selection",
+  "extend_next_word_end",
+  "search_selection_detect_word_boundaries",
+  "select_all",
+  "select_regex",
+]                                             # prompt is prefilled: press Enter to select all matches
 C-r = "search"                               # Regex search (n / N for next / previous)
 C-b = "file_explorer"                        # File explorer (was page up; use PgUp/C-u)
 F12 = "goto_definition"                      # Go to definition

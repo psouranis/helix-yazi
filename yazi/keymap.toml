@@ -57,3 +57,23 @@ desc = "Jump to the next file starting with a character"
 on = "<F2>"
 run = "plugin live-search"
 desc = "Live fuzzy search in Yazi's search panel (fd)"
+
+# Drop into your real interactive shell here (full zsh autocomplete);
+# exit returns to Yazi.
+[[mgr.prepend_keymap]]
+on = "!"
+for = "unix"
+run = 'shell "$SHELL" --block'
+desc = "Open $SHELL here"
+
+# Jump to the root of the current Git repository.
+[[mgr.prepend_keymap]]
+on = [ "g", "r" ]
+run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"'
+desc = "Go to the Git repository root"
+
+# Single Esc closes/cancels any input box (including F2 live search).
+[[input.prepend_keymap]]
+on = "<Esc>"
+run = "close"
+desc = "Cancel input"

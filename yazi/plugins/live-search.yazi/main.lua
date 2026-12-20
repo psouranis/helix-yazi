@@ -46,7 +46,7 @@ local function entry()
 	while true do
 		local value, event = input:recv()
 		if event == 2 then
-			ya.emit("search_stop", {})
+			ya.emit("escape", { search = true })
 			break
 		elseif event == 1 then
 			if value ~= "" then
@@ -59,7 +59,7 @@ local function entry()
 			break
 		elseif event == 3 then
 			if value == "" then
-				ya.emit("search_stop", {})
+				ya.emit("escape", { search = true })
 			else
 				ya.emit("search_do", { fuzzy(value), via = "fd", ["in"] = cwd })
 			end

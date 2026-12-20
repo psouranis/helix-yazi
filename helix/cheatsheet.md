@@ -71,7 +71,10 @@ vertical split · `Ctrl-s` open in horizontal split · `Esc` cancel · arrows or
 | `.` | Toggle hidden files |
 | `h` / `l` or arrows | Parent / enter folder |
 | `q` | Quit Yazi |
+| `!` | Open your interactive `$SHELL` here (`exit` returns to Yazi) |
+| `g r` | Jump to the root of the current Git repository |
 | `?` / `~` / `F1` | Help and full keymap |
 | `C-t` / `T` | Hide/show the preview pane / maximize it |
 | `F` | Smart filter (enters a unique folder or opens the only match) |
 | `g j <char>` | Jump to the next file starting with `<char>` |
+| `<Esc>` | Close/cancel the current input or search panel |

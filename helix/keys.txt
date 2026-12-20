@@ -1,8 +1,8 @@
 Helix quick keys   (F1 = searchable everything list, F4 = this popup)
 
-Files   F2 file search | C-p quick open | C-f find in file
-        C-e / C-b explorer | C-t tabs | A-t new tab | A-w close tab
-        C-s save | C-z undo | C-v paste | C-a select all | Esc normal mode
+Files   C-p quick open | C-f find in file | C-e / C-b explorer
+        C-t tabs | A-t new tab | A-w close tab | C-s save | C-z undo
+        C-v paste | C-a select all | Esc normal mode
 
 Code    F12 go to definition | g d definition | F8 next diagnostic
         [ d / ] d  prev / next diagnostic | Space s symbols | Space / search text
@@ -15,5 +15,5 @@ Menus   Press a prefix and pause for bottom-right hints: Space  g  m  [  ]  z  Z
         Space b tabs | Space f files | Space k hover docs | Space r rename
         :goto N  or  NG  go to line | :tutor interactive tutorial
 
-F1      type command name | %b F2 = search bindings | %d word = search docs
+F1      type command name | %b C-p = search bindings | %d word = search docs
         combine: %b C-t %d buffer

@@ -58,7 +58,6 @@ enable = true
 C-s = ":write"
 C-e = "file_explorer_in_current_buffer_directory"
 F1 = "command_palette"                       # searchable everything list: all Helix commands with bindings + docs
-F2 = "file_picker"                           # fuzzy file search with preview
 F4 = ":sh cat ~/.config/helix/keys.txt"      # quick Helix key hints popup (helix/keys.txt)
 # VSCode-friendly shortcuts (normal mode)
 C-p = "file_picker"                          # Quick Open

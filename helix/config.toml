@@ -27,8 +27,8 @@ insert = "bar"
 select = "underline"
 
 [editor.statusline]
-left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator"]
-right = ["diagnostics", "selections", "register", "position", "file-encoding", "file-line-ending", "file-type"]
+left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator", "read-only-indicator"]
+right = ["diagnostics", "selections", "register", "position", "total-line-numbers", "file-encoding", "file-line-ending", "file-type"]
 
 [editor.lsp]
 display-inlay-hints = true

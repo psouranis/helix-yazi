@@ -26,7 +26,7 @@ count_cut      = { fg = "#2b292d", bg = "#e06b75" }
 count_selected = { fg = "#2b292d", bg = "#F5D76E" }
 
 border_symbol = "│"
-border_style  = { fg = "#4d424b" }
+border_style  = { fg = "#6F5D63" }
 
 [tabs]
 active   = { fg = "#2b292d", bg = "#fecdb2", bold = true }
@@ -96,6 +96,18 @@ hovered = { fg = "#F6B6C9", bold = true }
 border  = { fg = "#ffa07a" }
 chord   = { fg = "#B1B695" }
 hovered = { reversed = true, bold = true }
+
+# yazi-rs git plugin: status colors in the file list.
+[git]
+unknown   = { fg = "#6F5D63" }
+ignored   = { fg = "#6F5D63" }
+untracked = { fg = "#F5D76E" }
+unstaged  = { fg = "#ffa07a" }
+staged    = { fg = "#B1B695" }
+added     = { fg = "#B1B695" }
+deleted   = { fg = "#e06b75" }
+updated   = { fg = "#F5D76E" }
+clean     = {}
 
 [filetype]
 rules = [

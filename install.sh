@@ -24,8 +24,9 @@ Darwin)
     fi
     PATH=$(dirname "$brew"):$PATH
     export PATH
-    echo "==> Homebrew: helix, yazi (with ya), glow, Symbols Nerd Font"
-    "$brew" install helix yazi glow
+    echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
+    "$brew" install helix yazi glow fzf zoxide fd ripgrep ffmpeg poppler sevenzip jq lazygit
+    "$brew" install rust-analyzer pyright ruff gopls
     "$brew" install --cask font-symbols-only-nerd-font
     ;;
 Linux)
@@ -37,6 +38,13 @@ Linux)
         echo "Missing:$missing." >&2
         echo "Install Helix, Yazi (yazi + ya) and glow on PATH, then run this again." >&2
         exit 1
+    fi
+    optional=
+    for cmd in fzf zoxide fd rg ffmpeg pdftoppm 7z jq lazygit; do
+        command -v "$cmd" >/dev/null 2>&1 || optional="$optional $cmd"
+    done
+    if [ -n "$optional" ]; then
+        echo "Note: optional tools not found:$optional (Yazi search/jump/preview helpers)."
     fi
     if command -v fc-list >/dev/null 2>&1 && ! fc-list 2>/dev/null | grep -qi 'Symbols Nerd Font'; then
         echo "Note: install the Symbols Nerd Font (ryanoasis/nerd-fonts) for Yazi's icons."
@@ -70,8 +78,9 @@ link() {
 echo "==> Linking configs"
 mkdir -p "$HOME/.config/helix" "$HOME/.config/yazi"
 link "$repo/helix/config.toml" "$HOME/.config/helix/config.toml"
+link "$repo/helix/languages.toml" "$HOME/.config/helix/languages.toml"
 link "$repo/helix/cheatsheet.md" "$HOME/.config/helix/cheatsheet.md"
-for f in yazi.toml keymap.toml init.lua theme.toml package.toml; do
+for f in yazi.toml keymap.toml init.lua theme.toml package.toml glow-ferra.json; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done
 

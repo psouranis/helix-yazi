@@ -1,0 +1,24 @@
+# Helix language settings for this setup: Python, Rust, Go and Markdown.
+# The language servers are installed by install.sh on macOS (Homebrew:
+# pyright, ruff, rust-analyzer, gopls). `hx --health` shows what is found.
+
+[[language]]
+name = "python"
+language-servers = ["pyright", "ruff"]
+auto-format = true
+
+[language-server.rust-analyzer.config.check]
+command = "clippy"
+
+[[language]]
+name = "rust"
+auto-format = true
+
+[[language]]
+name = "go"
+auto-format = true
+
+[[language]]
+name = "markdown"
+soft-wrap.wrap-at-text-width = true
+text-width = 80

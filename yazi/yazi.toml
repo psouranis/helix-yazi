@@ -7,14 +7,24 @@ edit = [
     { run = "hx %s", desc = "Helix", for = "unix", block = true },
 ]
 
+# Git status signs in the file list (official yazi-rs git plugin).
+[[plugin.prepend_fetchers]]
+url = "*"
+run = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url = "*/"
+run = "git"
+group = "git"
+
 # Markdown preview with glow, via the official yazi-rs piper plugin
-# (installed with `ya pkg add yazi-rs/plugins:piper`). The command is the
-# example from piper's README:
-#   https://github.com/yazi-rs/plugins/tree/main/piper.yazi#preview-markdown-with-glow
+# (installed with `ya pkg add yazi-rs/plugins:piper`). Uses the Ferra
+# glamour style in glow-ferra.json instead of glow's default dark palette.
 [[plugin.prepend_previewers]]
 url = "*.md"
-run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-ferra.json" "$1"'
 
 [[plugin.prepend_previewers]]
 url = "*.markdown"
-run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-ferra.json" "$1"'

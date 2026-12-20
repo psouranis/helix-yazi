@@ -16,7 +16,7 @@ Press `F1` in Helix normal mode to reopen this page.
 
 | Key | Action |
 | --- | --- |
-| `Space f` / `Space F` | File picker (workspace / current folder), fuzzy, with preview |
+| `F2` or `Space f` / `Space F` | File picker (workspace / current folder), fuzzy, with preview |
 | `Space e` / `Space E` | File explorer (workspace / current buffer's folder), with preview |
 | `C-e` | File explorer for the current buffer's folder |
 | `C-y` | Yazi file tree picker; chosen files open here as tabs |
@@ -65,7 +65,7 @@ vertical split · `Ctrl-s` open in horizontal split · `Esc` cancel · arrows or
 | `Enter` / `o` | Enter folder, or open file in Helix |
 | `Space` | Select file (multi-select); `Enter` opens them all in Helix |
 | `z` / `Z` | Jump with fzf / zoxide |
-| `s` / `S` | Search by name (fd) / content (rg) |
+| `s` / `S` (or `F2`) | Search by name (fd) / content (rg) |
 | `f` | Filter current folder |
 | `.` | Toggle hidden files |
 | `h` / `l` or arrows | Parent / enter folder |

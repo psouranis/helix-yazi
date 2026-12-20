@@ -58,6 +58,7 @@ enable = true
 C-s = ":write"
 C-e = "file_explorer_in_current_buffer_directory"
 F1 = ":open ~/.config/helix/cheatsheet.md"   # one-page key cheat sheet (helix/cheatsheet.md)
+F2 = "file_picker"                           # fuzzy file search with preview
 C-t = "buffer_picker"                        # tab / buffer picker
 A-t = ":new"                                 # new scratch tab
 A-w = ":buffer-close"                        # close current tab / buffer

@@ -48,3 +48,9 @@ desc = "Smart filter (continuous; enters unique folder / opens single file)"
 on = [ "g", "j" ]
 run = "plugin jump-to-char"
 desc = "Jump to the next file starting with a character"
+
+# F2: same as `s` — search files by name with fd.
+[[mgr.prepend_keymap]]
+on = "<F2>"
+run = "search --via=fd"
+desc = "Search files by name (fd)"

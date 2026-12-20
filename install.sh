@@ -27,7 +27,7 @@ Darwin)
     echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
     "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
     "$brew" install rust-analyzer pyright ruff gopls
-    "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server
+    "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server marksman
     "$brew" install --cask font-symbols-only-nerd-font
     ;;
 Linux)
@@ -51,7 +51,7 @@ Linux)
     for cmd in rust-analyzer pyright ruff gopls \
         typescript-language-server vscode-json-language-server \
         vscode-css-language-server vscode-html-language-server \
-        yaml-language-server bash-language-server taplo lua-language-server; do
+        yaml-language-server bash-language-server taplo lua-language-server marksman; do
         command -v "$cmd" >/dev/null 2>&1 || lsp="$lsp $cmd"
     done
     if [ -n "$lsp" ]; then

@@ -3,6 +3,7 @@ Helix quick keys   (F1 = searchable everything list, F4 = this popup)
 Files   C-p quick open | C-f find in file | C-e / C-b explorer
         C-t tabs | A-t new tab | A-w close tab | C-s save | C-z undo
         C-v paste | C-a select all | Esc normal mode
+Nav     C-left / C-right word | C-up / C-down scroll
 
 Code    F2 rename symbol | F12 go to definition | g d definition | F8 next diagnostic
         [ d / ] d  prev / next diagnostic | Space s symbols | Space / search text

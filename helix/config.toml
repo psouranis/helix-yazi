@@ -69,6 +69,10 @@ F8 = "goto_next_diag"                        # Next diagnostic
 C-z = "undo"                                 # Undo (Helix suspend moved off C-z)
 C-a = "select_all"                           # Select all (Helix increment is C-a by default)
 C-v = "paste_clipboard_before"               # Paste at cursor
+C-left = "move_prev_word_start"              # Previous word
+C-right = "move_next_word_start"             # Next word
+C-up = "scroll_up"                           # Scroll view up
+C-down = "scroll_down"                       # Scroll view down
 C-t = "buffer_picker"                        # tab / buffer picker
 A-t = ":new"                                 # new scratch tab
 A-w = ":buffer-close"                        # close current tab / buffer
@@ -93,3 +97,11 @@ x = ":buffer-close"
 C-s = ["normal_mode", ":write"]
 C-z = "undo"
 C-v = "paste_clipboard_after"
+C-left = "move_prev_word_start"
+C-right = "move_next_word_start"
+C-up = "scroll_up"
+C-down = "scroll_down"
+
+[keys.select]
+C-left = "extend_prev_word_start"
+C-right = "extend_next_word_start"

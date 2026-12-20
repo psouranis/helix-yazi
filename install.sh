@@ -27,6 +27,7 @@ Darwin)
     echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
     "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
     "$brew" install rust-analyzer pyright ruff gopls
+    "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server
     "$brew" install --cask font-symbols-only-nerd-font
     ;;
 Linux)

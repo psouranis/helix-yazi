@@ -14,3 +14,6 @@ Menus   Press a prefix and pause for bottom-right hints: Space  g  m  [  ]  z  Z
         Space w  windows: v / s split, h / j / k / l move, q close, o only
         Space b tabs | Space f files | Space k hover docs | Space r rename
         :goto N  or  NG  go to line | :tutor interactive tutorial
+
+F1      type command name | %b F2 = search bindings | %d word = search docs
+        combine: %b C-t %d buffer

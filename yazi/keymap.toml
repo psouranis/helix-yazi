@@ -72,6 +72,18 @@ on = [ "g", "r" ]
 run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"'
 desc = "Go to the Git repository root"
 
+# smart-paste (yazi-rs/plugins): paste into the hovered directory or CWD.
+[[mgr.prepend_keymap]]
+on = "p"
+run = "plugin smart-paste"
+desc = "Paste into the hovered directory or CWD"
+
+# Lazygit in the current folder (quit returns to Yazi).
+[[mgr.prepend_keymap]]
+on = [ "g", "l" ]
+run = "shell --block -- lazygit"
+desc = "Open lazygit here"
+
 # Single Esc closes/cancels any input box (including F2 live search).
 [[input.prepend_keymap]]
 on = "<Esc>"

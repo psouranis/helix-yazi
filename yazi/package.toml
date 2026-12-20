@@ -38,5 +38,10 @@ use = "yazi-rs/plugins:mime-ext"
 rev = "67cefda"
 hash = "606a2b2f306ad947de3fc805ad9ecee3"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:smart-paste"
+rev = "67cefda"
+hash = "5be02722d97561b6f7aec22429aa00be"
+
 [flavor]
 deps = []

@@ -1,6 +1,6 @@
-# Helix language settings for this setup: Python, Rust, Go and Markdown.
-# The language servers are installed by install.sh on macOS (Homebrew:
-# pyright, ruff, rust-analyzer, gopls). `hx --health` shows what is found.
+# Helix language settings for this setup: Python, Rust, Go, Web/JS/TS,
+# JSON, CSS, HTML, YAML, Bash and Markdown. The language servers are
+# installed by install.sh on macOS (Homebrew). `hx --health` shows what is found.
 
 [[language]]
 name = "python"
@@ -17,6 +17,59 @@ auto-format = true
 [[language]]
 name = "go"
 auto-format = true
+
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server"]
+auto-format = true
+
+[[language]]
+name = "tsx"
+language-servers = ["typescript-language-server"]
+auto-format = true
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript-language-server"]
+auto-format = true
+
+[[language]]
+name = "jsx"
+language-servers = ["typescript-language-server"]
+auto-format = true
+
+[[language]]
+name = "json"
+language-servers = ["vscode-json-language-server"]
+auto-format = true
+
+[[language]]
+name = "jsonc"
+language-servers = ["vscode-json-language-server"]
+auto-format = true
+
+[[language]]
+name = "css"
+language-servers = ["vscode-css-language-server"]
+auto-format = true
+
+[[language]]
+name = "scss"
+language-servers = ["vscode-css-language-server"]
+auto-format = true
+
+[[language]]
+name = "html"
+language-servers = ["vscode-html-language-server"]
+auto-format = true
+
+[[language]]
+name = "yaml"
+language-servers = ["yaml-language-server"]
+
+[[language]]
+name = "bash"
+language-servers = ["bash-language-server"]
 
 [[language]]
 name = "markdown"

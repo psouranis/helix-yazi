@@ -1,0 +1,80 @@
+#!/bin/sh
+# Install the Helix + Yazi setup from this repo.
+# macOS: installs helix, yazi (yazi + ya), glow and the Symbols Nerd Font with
+# Homebrew, then links the configs. Linux: expects hx, yazi, ya and glow on
+# PATH (plus the Symbols Nerd Font), then links the configs.
+set -eu
+
+repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+case "$(uname -s)" in
+Darwin)
+    brew=$(command -v brew 2>/dev/null || true)
+    if [ -z "$brew" ]; then
+        for p in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+            if [ -x "$p" ]; then
+                brew=$p
+                break
+            fi
+        done
+    fi
+    if [ -z "$brew" ]; then
+        echo "Homebrew not found. Install it from https://brew.sh and run this again." >&2
+        exit 1
+    fi
+    PATH=$(dirname "$brew"):$PATH
+    export PATH
+    echo "==> Homebrew: helix, yazi (with ya), glow, Symbols Nerd Font"
+    "$brew" install helix yazi glow
+    "$brew" install --cask font-symbols-only-nerd-font
+    ;;
+Linux)
+    missing=
+    for cmd in hx yazi ya glow; do
+        command -v "$cmd" >/dev/null 2>&1 || missing="$missing $cmd"
+    done
+    if [ -n "$missing" ]; then
+        echo "Missing:$missing." >&2
+        echo "Install Helix, Yazi (yazi + ya) and glow on PATH, then run this again." >&2
+        exit 1
+    fi
+    if command -v fc-list >/dev/null 2>&1 && ! fc-list 2>/dev/null | grep -qi 'Symbols Nerd Font'; then
+        echo "Note: install the Symbols Nerd Font (ryanoasis/nerd-fonts) for Yazi's icons."
+    fi
+    ;;
+*)
+    echo "Unsupported OS: $(uname -s)" >&2
+    exit 1
+    ;;
+esac
+
+link() {
+    src=$1
+    dest=$2
+    if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+        echo "ok     $dest"
+        return 0
+    fi
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+        if cmp -s "$src" "$dest"; then
+            rm -f "$dest"
+        else
+            mv "$dest" "$dest.bak"
+            echo "backup $dest -> $dest.bak"
+        fi
+    fi
+    ln -sfn "$src" "$dest"
+    echo "link   $dest -> $src"
+}
+
+echo "==> Linking configs"
+mkdir -p "$HOME/.config/helix" "$HOME/.config/yazi"
+link "$repo/helix/config.toml" "$HOME/.config/helix/config.toml"
+for f in yazi.toml keymap.toml init.lua theme.toml package.toml; do
+    link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
+done
+
+echo "==> Yazi plugins (official yazi-rs plugins, pinned in package.toml)"
+(cd "$HOME/.config/yazi" && ya pkg install)
+
+echo "Done. Restart Helix (or :config-reload) and run yazi or hx."

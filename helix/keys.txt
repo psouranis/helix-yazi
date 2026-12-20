@@ -4,7 +4,7 @@ Files   C-p quick open | C-f find in file | C-e / C-b explorer
         C-t tabs | A-t new tab | A-w close tab | C-s save | C-z undo
         C-v paste | C-a select all | Esc normal mode
 
-Code    F12 go to definition | g d definition | F8 next diagnostic
+Code    F2 rename symbol | F12 go to definition | g d definition | F8 next diagnostic
         [ d / ] d  prev / next diagnostic | Space s symbols | Space / search text
 
 Edit    i insert | a append | d delete | c change | y yank | p paste | u / U undo / redo

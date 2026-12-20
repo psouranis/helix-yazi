@@ -2,7 +2,7 @@
 # then yours (the role never overwrites it). After a change: `:config-reload`.
 # Learn the keys: `hx --tutor`. Every option: https://docs.helix-editor.com/configuration.html
 
-theme = "ferra"               # built-in Ferra theme (matches Yazi's theme.toml)
+theme = "fleet_dark"           # built-in Fleet Dark theme (matches Yazi's theme.toml)
 
 [editor]
 line-number = "relative"      # jump with counts: 5j, 12k

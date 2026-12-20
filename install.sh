@@ -80,7 +80,7 @@ mkdir -p "$HOME/.config/helix" "$HOME/.config/yazi"
 link "$repo/helix/config.toml" "$HOME/.config/helix/config.toml"
 link "$repo/helix/languages.toml" "$HOME/.config/helix/languages.toml"
 link "$repo/helix/cheatsheet.md" "$HOME/.config/helix/cheatsheet.md"
-for f in yazi.toml keymap.toml init.lua theme.toml package.toml glow-ferra.json; do
+for f in yazi.toml keymap.toml init.lua theme.toml package.toml glow-fleet-dark.json; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done
 

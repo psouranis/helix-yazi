@@ -79,6 +79,7 @@ echo "==> Linking configs"
 mkdir -p "$HOME/.config/helix" "$HOME/.config/yazi"
 link "$repo/helix/config.toml" "$HOME/.config/helix/config.toml"
 link "$repo/helix/languages.toml" "$HOME/.config/helix/languages.toml"
+link "$repo/helix/keys.txt" "$HOME/.config/helix/keys.txt"
 for f in yazi.toml keymap.toml init.lua theme.toml package.toml glow-fleet-dark.json; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done

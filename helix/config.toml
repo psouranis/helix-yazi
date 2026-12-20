@@ -59,7 +59,6 @@ C-s = ":write"
 C-e = "file_explorer_in_current_buffer_directory"
 F1 = "command_palette"                       # Yazi-?-style everything: all commands with bindings + docs
 F2 = "file_picker"                           # fuzzy file search with preview
-F3 = ":open ~/.config/helix/cheatsheet.md"   # full reference sheet (helix/cheatsheet.md)
 C-t = "buffer_picker"                        # tab / buffer picker
 A-t = ":new"                                 # new scratch tab
 A-w = ":buffer-close"                        # close current tab / buffer

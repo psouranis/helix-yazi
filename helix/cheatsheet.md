@@ -1,15 +1,15 @@
 # Helix keybinding reference
 
-Press `F1` in Helix normal mode to open this page; search it with `/`.
+Press `F3` in Helix normal mode to open this page; search it with `/`.
 
 ## Discover keys without memorizing
 
+- **Everything list (`F1`):** fuzzy-search every command, with its key
+  bindings and description (same as `Space ?`).
 - **Which-key:** press a prefix and pause — `Space`, `g`, `C-w`, `z`, `Z`, `m`,
   `[`, `]` — Helix instantly pops up the available follow-up keys with
   descriptions.
-- **Command palette:** `F3` or `Space ?` fuzzy-searches every command and
-  shows its bindings and description; `Enter` runs it.
-- **This page:** `F1`; **file search:** `F2`; **tutor:** `hx --tutor` or `:tutor`.
+- **This page:** `F3`; **file search:** `F2`; **tutor:** `hx --tutor` or `:tutor`.
 - **Yazi:** `?`, `~` or `F1` opens its full keymap; prefixes (`g`, `t`, `m`,
   `,`) show which-key popups too.
 
@@ -17,9 +17,9 @@ Press `F1` in Helix normal mode to open this page; search it with `/`.
 
 | Key | Action |
 | --- | --- |
-| `F1` | Open this cheat sheet |
+| `F1` or `Space ?` | Command palette: every command with bindings and docs |
 | `F2` or `Space f` / `Space F` | Fuzzy file picker (workspace / current folder) with preview |
-| `F3` or `Space ?` | Command palette (all commands, bindings, docs) |
+| `F3` | This full keybinding reference |
 | `C-e` or `Space E` | File explorer for the current buffer's folder |
 | `Space e` | File explorer for the workspace root |
 | `C-y` | Open Yazi file tree picker; chosen files open here as tabs |

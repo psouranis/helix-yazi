@@ -1,6 +1,6 @@
 # Helix language settings for this setup: Python, Rust, Go, Web/JS/TS,
-# JSON, CSS, HTML, YAML, Bash and Markdown. The language servers are
-# installed by install.sh on macOS (Homebrew). `hx --health` shows what is found.
+# JSON, CSS, HTML, YAML, Bash, TOML, Lua and Markdown. The language servers
+# are installed by install.sh on macOS (Homebrew). `hx --health` shows what is found.
 
 [[language]]
 name = "python"
@@ -70,6 +70,15 @@ language-servers = ["yaml-language-server"]
 [[language]]
 name = "bash"
 language-servers = ["bash-language-server"]
+
+[[language]]
+name = "toml"
+language-servers = ["taplo"]
+auto-format = true
+
+[[language]]
+name = "lua"
+language-servers = ["lua-language-server"]
 
 [[language]]
 name = "markdown"

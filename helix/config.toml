@@ -18,9 +18,6 @@ idle-timeout = 250
 scrolloff = 8                 # keep lines of context around the cursor
 popup-border = "all"          # framed pickers, menus and popups
 
-[editor.auto-save]
-focus-lost = true             # saves when you switch window
-
 [editor.cursor-shape]
 normal = "block"
 insert = "bar"

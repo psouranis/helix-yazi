@@ -105,3 +105,5 @@ C-down = "scroll_down"
 [keys.select]
 C-left = "extend_prev_word_start"
 C-right = "extend_next_word_start"
+C-up = "scroll_up"
+C-down = "scroll_down"

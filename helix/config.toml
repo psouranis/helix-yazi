@@ -57,6 +57,10 @@ enable = true
 [keys.normal]
 C-s = ":write"
 C-e = "file_explorer_in_current_buffer_directory"
+F1 = ":open ~/.config/helix/cheatsheet.md"   # one-page key cheat sheet (helix/cheatsheet.md)
+C-t = "buffer_picker"                        # tab / buffer picker
+A-t = ":new"                                 # new scratch tab
+A-w = ":buffer-close"                        # close current tab / buffer
 C-y = [
 	':sh rm -f /tmp/unique-ca1ea106',
 	':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/unique-ca1ea106',
@@ -67,6 +71,12 @@ C-y = [
 	':set mouse true',
 ]
 esc = ["collapse_selection", "keep_primary_selection"]   # Esc also clears selections
+
+# Mirrored under Space so the which-key popup (press Space and pause) shows them.
+[keys.normal.space]
+t = "buffer_picker"
+n = ":new"
+x = ":buffer-close"
 
 [keys.insert]
 C-s = ["normal_mode", ":write"]

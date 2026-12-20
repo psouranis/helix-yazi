@@ -10,8 +10,11 @@ helper scripts or plugins.
 ## What is in the repo
 
 - `helix/config.toml` — Helix settings: `ferra` theme, always-on bufferline,
-  scrolloff, bordered popups, built-in file explorer on `C-e`/`Space e`, and
-  the official Yazi picker recipe on `C-y`.
+  scrolloff, bordered popups, built-in file explorer on `C-e`/`Space e`, the
+  official Yazi picker recipe on `C-y`, tab keys (`C-t`, `A-t`, `A-w`, also
+  under `Space t/n/x`), and `F1` for the cheat sheet.
+- `helix/cheatsheet.md` — one-page Helix + Yazi key cheat sheet, opened with
+  `F1` in Helix.
 - `yazi/yazi.toml` — opens files in Helix (`edit` opener: `hx %s`) and previews
   `*.md`/`*.markdown` with `glow` through the official `piper` plugin.
 - `yazi/theme.toml` — Ferra colors for Yazi plus a minimal set of
@@ -43,9 +46,9 @@ brew install helix yazi glow
 brew install --cask font-symbols-only-nerd-font
 ```
 
-then symlinks `helix/config.toml` and the `yazi/` files into `~/.config/` and
-runs `ya pkg install` to fetch the pinned plugins. Existing config files that
-differ are backed up as `*.bak`.
+then symlinks `helix/config.toml`, `helix/cheatsheet.md` and the `yazi/` files
+into `~/.config/` and runs `ya pkg install` to fetch the pinned plugins.
+Existing config files that differ are backed up as `*.bak`.
 
 If Homebrew is not available, install Helix, Yazi (`yazi` and `ya`), `glow`
 and the Symbols Nerd Font by hand, put `hx`, `yazi`, `ya` and `glow` on PATH,
@@ -59,6 +62,16 @@ config. Then `./install.sh`.
 
 ## Keys
 
+Discover them without memorizing:
+
+- **Which-key:** press a prefix and pause (`Space`, `g`, `C-w`, `z`, `m`, `[`,
+  `]`) — Helix shows the available follow-up keys with descriptions.
+- **Command palette:** `Space ?` fuzzy-searches every command with its
+  bindings and description; `Enter` runs it.
+- **`F1`:** opens `helix/cheatsheet.md` (this repo) as a tab in Helix.
+- **Yazi:** `~` or `F1` shows its full keymap help; prefixes also pop up
+  which-key menus.
+
 Helix:
 
 - `C-y` — open Yazi (starting at the current file) to pick files; the chosen
@@ -67,13 +80,21 @@ Helix:
 - `Space e` / `Space E` — built-in file explorer at workspace root / current
   buffer's folder. `Space f` / `Space F` — file picker (workspace / current
   folder). All have a preview pane.
+- `C-t` / `Space t` — tab (buffer) picker; `A-t` / `Space n` — new scratch tab;
+  `A-w` / `Space x` — close current tab. `gn`/`gp` cycle tabs, `Space b` picks
+  one, `:bc` closes a buffer.
+- `C-w v` / `C-w s` — vertical / horizontal split; `C-w h/j/k/l` move between
+  splits; `C-w q` closes a split.
 - `C-s` — write, `Esc` — collapse selection.
+- `F1` — this repo's cheat sheet tab.
 
 Yazi:
 
 - `Enter` / `o` — enter a folder, or open a file in Helix (blocking: quit
   Helix to come back to Yazi).
 - `Space` — select multiple files; `Enter` opens them all in Helix.
+- `z` — jump with fzf; `Z` — jump with zoxide; `s`/`S` — search by name
+  (fd) / content (rg).
 
 ## Plugins and dependencies
 

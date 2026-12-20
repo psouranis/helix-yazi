@@ -70,6 +70,7 @@ link() {
 echo "==> Linking configs"
 mkdir -p "$HOME/.config/helix" "$HOME/.config/yazi"
 link "$repo/helix/config.toml" "$HOME/.config/helix/config.toml"
+link "$repo/helix/cheatsheet.md" "$HOME/.config/helix/cheatsheet.md"
 for f in yazi.toml keymap.toml init.lua theme.toml package.toml; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done

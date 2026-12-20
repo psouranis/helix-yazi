@@ -87,4 +87,8 @@ done
 echo "==> Yazi plugins (official yazi-rs plugins, pinned in package.toml)"
 (cd "$HOME/.config/yazi" && ya pkg install)
 
+echo "==> Local Yazi plugin (live search for F2)"
+mkdir -p "$HOME/.config/yazi/plugins"
+link "$repo/yazi/plugins/live-search.yazi" "$HOME/.config/yazi/plugins/live-search.yazi"
+
 echo "Done. Restart Helix (or :config-reload) and run yazi or hx."

@@ -49,11 +49,11 @@ on = [ "g", "j" ]
 run = "plugin jump-to-char"
 desc = "Jump to the next file starting with a character"
 
-# F2: live fuzzy file search like Helix's F2 — fd lists files, fzf filters
-# them as you type with a bat preview, and Enter hands the choice to Yazi's
-# own `open` (so it opens in Helix; under Helix's C-y chooser it returns the
-# file to the running Helix).
+# F2: live search in Yazi's normal search panel (local plugin
+# yazi/plugins/live-search.yazi): results update in Yazi's search view as
+# you type, with fzf-style fuzzy matching via fd. Enter keeps the results
+# listed (then Enter on a result opens it in Helix); Esc cancels.
 [[mgr.prepend_keymap]]
 on = "<F2>"
-run = "shell --block -- fd --type f --hidden --color=never --absolute-path --exclude .git | fzf --preview 'bat --color=always --style=plain --line-range=:300 {}' --bind 'enter:become(ya emit open {})'"
-desc = "Live fuzzy file search (fd + fzf); Enter opens in Helix"
+run = "plugin live-search"
+desc = "Live fuzzy search in Yazi's search panel (fd)"

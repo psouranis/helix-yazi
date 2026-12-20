@@ -49,8 +49,11 @@ on = [ "g", "j" ]
 run = "plugin jump-to-char"
 desc = "Jump to the next file starting with a character"
 
-# F2: same as `s` — search files by name with fd.
+# F2: live fuzzy file search like Helix's F2 — fd lists files, fzf filters
+# them as you type with a bat preview, and Enter hands the choice to Yazi's
+# own `open` (so it opens in Helix; under Helix's C-y chooser it returns the
+# file to the running Helix).
 [[mgr.prepend_keymap]]
 on = "<F2>"
-run = "search --via=fd"
-desc = "Search files by name (fd)"
+run = "shell --block -- fd --type f --hidden --color=never --absolute-path --exclude .git | fzf --preview 'bat --color=always --style=plain --line-range=:300 {}' --bind 'enter:become(ya emit open {})'"
+desc = "Live fuzzy file search (fd + fzf); Enter opens in Helix"

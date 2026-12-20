@@ -65,7 +65,8 @@ vertical split · `Ctrl-s` open in horizontal split · `Esc` cancel · arrows or
 | `Enter` / `o` | Enter folder, or open file in Helix |
 | `Space` | Select file (multi-select); `Enter` opens them all in Helix |
 | `z` / `Z` | Jump with fzf / zoxide |
-| `s` / `S` (or `F2`) | Search by name (fd) / content (rg) |
+| `s` / `S` | Search by name (fd) / content (rg) |
+| `F2` | Live fuzzy file search (fd + fzf with preview); Enter opens in Helix |
 | `f` | Filter current folder |
 | `.` | Toggle hidden files |
 | `h` / `l` or arrows | Parent / enter folder |

@@ -25,7 +25,7 @@ Darwin)
     PATH=$(dirname "$brew"):$PATH
     export PATH
     echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
-    "$brew" install helix yazi glow fzf zoxide fd ripgrep ffmpeg poppler sevenzip jq lazygit
+    "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
     "$brew" install rust-analyzer pyright ruff gopls
     "$brew" install --cask font-symbols-only-nerd-font
     ;;
@@ -40,7 +40,7 @@ Linux)
         exit 1
     fi
     optional=
-    for cmd in fzf zoxide fd rg ffmpeg pdftoppm 7z jq lazygit; do
+    for cmd in fzf zoxide fd rg bat ffmpeg pdftoppm 7z jq lazygit; do
         command -v "$cmd" >/dev/null 2>&1 || optional="$optional $cmd"
     done
     if [ -n "$optional" ]; then

@@ -2,6 +2,15 @@
 # Enter/o: smart-enter (official yazi-rs plugin) enters a folder, or opens a
 # file in Helix via the `edit` opener below.
 
+[mgr]
+linemode = "size"
+
+[preview]
+wrap = "yes"
+
+[input]
+cursor_blink = true
+
 [opener]
 edit = [
     { run = "hx %s", desc = "Helix", for = "unix", block = true },

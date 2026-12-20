@@ -1,7 +1,8 @@
-# smart-enter is the official yazi-rs plugin, installed with:
-#   ya pkg add yazi-rs/plugins:smart-enter
-# Enter/o: enter a directory, or open a file in Helix.
+# Keys added on top of Yazi's defaults (which still apply).
+# Every key below also shows up in Yazi's help: press `?` (or `~` / `F1`).
 
+# smart-enter (yazi-rs/plugins): Enter/o enters a folder, or opens a file in
+# Helix.
 [[mgr.prepend_keymap]]
 on = "<Enter>"
 run = "plugin smart-enter"
@@ -11,3 +12,39 @@ desc = "Enter the folder, or open the file in Helix"
 on = "o"
 run = "plugin smart-enter"
 desc = "Enter the folder, or open the file in Helix"
+
+# Help: `?` opens Yazi's full keymap/help (built-in `~` and F1 still work).
+# Default find-previous moves to `g ?` because `?` is now help.
+[[mgr.prepend_keymap]]
+on = "?"
+run = "help"
+desc = "Show all Yazi keybindings (help)"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "?" ]
+run = "find --previous --smart"
+desc = "Find previous file"
+
+# toggle-pane (yazi-rs/plugins): show/hide or maximize the preview pane.
+[[mgr.prepend_keymap]]
+on = "<C-t>"
+run = "plugin toggle-pane min-preview"
+desc = "Show or hide the preview pane"
+
+[[mgr.prepend_keymap]]
+on = "T"
+run = "plugin toggle-pane max-preview"
+desc = "Maximize or restore the preview pane"
+
+# smart-filter (yazi-rs/plugins): continuous filter; enters a unique folder
+# and opens a file when there is only one match.
+[[mgr.prepend_keymap]]
+on = "F"
+run = "plugin smart-filter"
+desc = "Smart filter (continuous; enters unique folder / opens single file)"
+
+# jump-to-char (yazi-rs/plugins): g j <char> jumps to a file starting with it.
+[[mgr.prepend_keymap]]
+on = [ "g", "j" ]
+run = "plugin jump-to-char"
+desc = "Jump to the next file starting with a character"

@@ -9,8 +9,8 @@ Press `F1` in Helix normal mode to reopen this page.
 - **Command palette:** `Space ?` fuzzy-searches every command and shows its
   bindings and description; `Enter` runs it.
 - **Tutor:** `hx --tutor` or `:tutor` in Helix.
-- **Yazi:** `~` or `F1` opens its full keymap help (`/` searches it); multi-key
-  prefixes show a which-key popup too.
+- **Yazi:** `?`, `~` or `F1` opens its full keymap help; multi-key prefixes
+  like `g`, `t`, `m`, `,` show a which-key popup too.
 
 ## Files and fuzzy finding (Helix)
 
@@ -70,4 +70,7 @@ vertical split · `Ctrl-s` open in horizontal split · `Esc` cancel · arrows or
 | `.` | Toggle hidden files |
 | `h` / `l` or arrows | Parent / enter folder |
 | `q` | Quit Yazi |
-| `~` / `F1` | Help and full keymap |
+| `?` / `~` / `F1` | Help and full keymap |
+| `C-t` / `T` | Hide/show the preview pane / maximize it |
+| `F` | Smart filter (enters a unique folder or opens the only match) |
+| `g j <char>` | Jump to the next file starting with `<char>` |

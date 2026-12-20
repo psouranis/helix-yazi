@@ -7,3 +7,6 @@ require("full-border"):setup { set = "rounded" }
 
 -- Official yazi-rs git plugin: show git status signs in the file list.
 require("git"):setup { order = 1500 }
+
+-- Official yazi-rs mime-ext plugin: faster MIME detection by extension.
+require("mime-ext"):setup()

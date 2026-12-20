@@ -1,17 +1,16 @@
-Helix + Yazi quick keys   (F1 = searchable everything list, F4 = this popup)
+Helix quick keys   (F1 = searchable everything list, F4 = this popup)
 
-Helix  F2 file search | F1 palette | C-p quick open | C-f find in file
-       C-e / C-b explorer | C-t tabs | A-t new tab | A-w close tab | C-y Yazi
-       F12 go to definition | F8 next diagnostic | g d definition
-       [ d / ] d  prev / next diagnostic
-       C-s save | C-z undo | C-v paste | C-a select all | Esc normal mode
-       i insert | a append | d delete | c change | y yank | p paste | u / U undo / redo
-       x select line | % select all | s select regex | C duplicate cursor next line
-       Space w  windows: v / s split, h / j / k / l move, q close, o only
+Files   F2 file search | C-p quick open | C-f find in file
+        C-e / C-b explorer | C-t tabs | A-t new tab | A-w close tab
+        C-s save | C-z undo | C-v paste | C-a select all | Esc normal mode
 
-Menus  Press a prefix and pause for bottom-right hints: Space  g  m  [  ]  z  Z
-       Space / search text | Space s symbols | Space b tabs | Space f files
-       :goto N  or  NG  go to line | :tutor interactive tutorial
+Code    F12 go to definition | g d definition | F8 next diagnostic
+        [ d / ] d  prev / next diagnostic | Space s symbols | Space / search text
 
-Yazi   F2 live search (Enter opens in Helix) | Enter / o open | Space select
-       z fzf | Z zoxide | g r git root | ! shell | C-t / T preview | ? help | q quit
+Edit    i insert | a append | d delete | c change | y yank | p paste | u / U undo / redo
+        x select line | % select all | s select regex | C duplicate cursor next line
+
+Menus   Press a prefix and pause for bottom-right hints: Space  g  m  [  ]  z  Z
+        Space w  windows: v / s split, h / j / k / l move, q close, o only
+        Space b tabs | Space f files | Space k hover docs | Space r rename
+        :goto N  or  NG  go to line | :tutor interactive tutorial

@@ -5,7 +5,7 @@
 # PATH (plus the Symbols Nerd Font), then links the configs.
 set -eu
 
-repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo=$(CDPATH= cd "$(dirname "$0")" && pwd)
 
 case "$(uname -s)" in
 Darwin)
@@ -22,7 +22,8 @@ Darwin)
         echo "Homebrew not found. Install it from https://brew.sh and run this again." >&2
         exit 1
     fi
-    PATH=$(dirname "$brew"):$PATH
+    brew_dir=$(dirname "$brew")
+    PATH=$brew_dir:$PATH
     export PATH
     echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
     "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
@@ -30,6 +31,12 @@ Darwin)
     "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server marksman
     "$brew" install golangci-lint golangci-lint-langserver
     "$brew" install --cask font-symbols-only-nerd-font
+    for cmd in hx yazi ya glow; do
+        if ! command -v "$cmd" >/dev/null 2>&1; then
+            echo "Homebrew finished, but $cmd is not on PATH ($brew_dir)." >&2
+            exit 1
+        fi
+    done
     ;;
 Linux)
     missing=

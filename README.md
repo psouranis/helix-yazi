@@ -1,1 +1,1 @@
-Helix + Yazi setup: Fleet Dark theme for both, glow-rendered Markdown previews, Helix's built-in file explorer, and the official Yazi file-picker recipe (`C-y`). Run `./install.sh` to link the configs and install the dependencies and pinned official Yazi plugins.
+Helix + Yazi setup: Fleet Dark theme for both, glow-rendered Markdown previews, Helix's built-in file explorer, and the official Yazi file-picker recipe (`C-y`). Run `./install.sh` to install the dependencies (Homebrew on macOS), link the configs, and install the pinned official Yazi plugins.

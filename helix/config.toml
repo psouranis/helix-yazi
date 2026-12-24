@@ -2,7 +2,7 @@
 # then yours (the role never overwrites it). After a change: `:config-reload`.
 # Learn the keys: `hx --tutor`. Every option: https://docs.helix-editor.com/configuration.html
 
-theme = "catppuccin_mocha"     # built in; try others live with `:theme ` and Tab
+theme = "catppuccin_mocha"     # built in; try others live with Space T
 
 [editor]
 line-number = "relative"      # jump with counts: 5j, 12k
@@ -26,7 +26,7 @@ select = "underline"
 [editor.statusline]
 left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator", "read-only-indicator"]
 center = ["separator"]
-separator = "F1 commands  F4 keys"      # the only separator shown, so it serves as a permanent reminder
+separator = "F1 commands  F4 keys  Space menu"   # the only separator shown, so it serves as a permanent reminder
 right = ["diagnostics", "selections", "register", "position", "total-line-numbers", "file-encoding", "file-line-ending", "file-type"]
 
 [editor.lsp]
@@ -107,6 +107,7 @@ esc = ["collapse_selection", "keep_primary_selection"]   # Esc also clears selec
 t = "buffer_picker"
 n = ":new"
 x = ":buffer-close"
+T = "@:theme<space>"          # theme list: Tab previews the next one, Enter keeps it, Esc cancels
 
 [keys.insert]
 C-s = ["normal_mode", ":write"]

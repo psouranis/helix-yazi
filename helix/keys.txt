@@ -1,23 +1,22 @@
 Helix quick keys   (F1 = searchable everything list, F4 = this popup)
 
-Files   C-p quick open | C-e / C-b explorer
-        C-t tabs | A-t new tab | A-w close tab | C-s save | C-z undo
-        C-v paste | C-a select all | Esc normal mode
+Files   C-p quick open | C-e / C-b explorer | C-s save | F5 reload from disk
+        C-t tabs | A-t new tab | A-w close tab | Esc normal mode
+Copy    C-c copy | C-x cut | C-v paste | C-a select all | C-z undo
+        x C-c  copy the whole line
 Find    C-f all occurrences of word under cursor (Enter) | C-r regex search
-        n / N  next / previous match
-Nav     C-left / C-right word | C-up / C-down scroll
-
-Code    F2 rename symbol | F12 go to definition | g d definition | F8 next diagnostic
-        [ d / ] d  prev / next diagnostic | Space s symbols | Space / search text
-
+        n / N  next / previous match | Space / search text in all files
+Code    F2 rename symbol | F12 go to definition | F8 next diagnostic
+        C-/ comment | A-up / A-down move line | Space s symbols | Space k docs
 Edit    i insert | a append | d delete | c change | y yank | p paste | u / U undo / redo
-        x select line | % select all | s select regex | C duplicate cursor next line
-        C-backspace / C-del  delete word back / forward (insert)
+        x select line | s select regex | C duplicate cursor next line
+        C-left / C-right word | C-backspace / C-del delete word (insert)
 
-Menus   Press a prefix and pause for bottom-right hints: Space  g  m  [  ]  z  Z
-        Space w  windows: v / s split, h / j / k / l move, q close, o only
-        Space b tabs | Space f files | Space k hover docs | Space r rename
-        :goto N  or  NG  go to line | :tutor interactive tutorial
+Learn   gw  jump to any visible word: type its two letters
+        C-o / C-i  jump back / forward | ga  last file
+        Space '  reopen the last picker | Space g  changed files
+        Space a  code fixes | gr  references | ]g / [g  next / prev change
 
-F1      type command name | %b C-p = search bindings | %d word = search docs
-        combine: %b C-t %d buffer
+Menus   Press a prefix and pause for hints: Space  g  m  [  ]  z
+        Space w windows | :goto N or NG line N | :tutor interactive tutorial
+F1      type a command name | %b C-p search bindings | %d word search docs

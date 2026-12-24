@@ -25,6 +25,8 @@ select = "underline"
 
 [editor.statusline]
 left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator", "read-only-indicator"]
+center = ["separator"]
+separator = "F1 commands  F4 keys"      # the only separator shown, so it serves as a permanent reminder
 right = ["diagnostics", "selections", "register", "position", "total-line-numbers", "file-encoding", "file-line-ending", "file-type"]
 
 [editor.lsp]
@@ -74,7 +76,14 @@ F12 = "goto_definition"                      # Go to definition
 F8 = "goto_next_diag"                        # Next diagnostic
 C-z = "undo"                                 # Undo (Helix suspend moved off C-z)
 C-a = "select_all"                           # Select all (Helix increment is C-a by default)
+C-c = "yank_to_clipboard"                    # Copy to the system clipboard (`x` first for the whole line)
+C-x = ["yank_to_clipboard", "delete_selection_noyank"]   # Cut (Helix decrement is C-x by default)
 C-v = "paste_clipboard_before"               # Paste at cursor
+"C-/" = "toggle_comments"                    # Toggle comment (also Space c)
+C-7 = "toggle_comments"                      # What C-/ arrives as in tmux and older terminals
+A-up = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]   # Move line up (expand selection: A-o)
+A-down = ["extend_to_line_bounds", "delete_selection", "paste_after"]                  # Move line down (shrink selection: A-i)
+F5 = ":reload-all"                           # Reload files changed outside Helix (drops unsaved edits; u restores them)
 C-left = "move_prev_word_start"              # Previous word
 C-right = "move_next_word_start"             # Next word
 C-up = "scroll_up"                           # Scroll view up
@@ -102,7 +111,7 @@ x = ":buffer-close"
 [keys.insert]
 C-s = ["normal_mode", ":write"]
 C-z = "undo"
-C-v = "paste_clipboard_after"
+C-v = "paste_clipboard_before"
 C-left = "move_prev_word_start"
 C-right = "move_next_word_start"
 C-up = "scroll_up"
@@ -110,7 +119,14 @@ C-down = "scroll_down"
 C-backspace = "delete_word_backward"
 C-del = "delete_word_forward"
 
+# Select mode does not inherit [keys.normal]: without these, C-z suspends Helix,
+# C-s only saves the selection to the jump list and C-a increments numbers.
 [keys.select]
+C-s = ["normal_mode", ":write"]
+C-z = ["normal_mode", "undo"]
+C-a = "select_all"
+C-c = ["yank_to_clipboard", "normal_mode"]
+C-x = ["yank_to_clipboard", "delete_selection_noyank", "normal_mode"]
 C-left = "extend_prev_word_start"
 C-right = "extend_next_word_start"
 C-up = "scroll_up"

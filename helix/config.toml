@@ -14,6 +14,7 @@ rulers = [100]
 true-color = true
 end-of-line-diagnostics = "hint"
 completion-trigger-len = 1
+completion-timeout = 5        # suggestions while typing, without the pause
 idle-timeout = 250
 scrolloff = 8                 # keep lines of context around the cursor
 popup-border = "all"          # framed pickers, menus and popups
@@ -26,7 +27,9 @@ select = "underline"
 [editor.statusline]
 left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator", "read-only-indicator"]
 center = ["separator"]
-separator = "F1 commands  F4 keys  Space menu"   # the only separator shown, so it serves as a permanent reminder
+# The only separator shown, so it serves as a permanent reminder. A narrow window
+# cuts it off at the end: most useful keys first.
+separator = "F1 commands  F4 keys  Space menu  F9 break  F5/F6 debug  F10/F11 step  F7 vars"
 right = ["diagnostics", "selections", "register", "position", "total-line-numbers", "file-encoding", "file-line-ending", "file-type"]
 
 [editor.lsp]
@@ -74,6 +77,20 @@ C-r = "search"                               # Regex search (n / N for next / pr
 C-b = "file_explorer"                        # File explorer (was page up; use PgUp/C-u)
 F12 = "goto_definition"                      # Go to definition
 F8 = "goto_next_diag"                        # Next diagnostic
+# Debugging, with VSCode's keys where Helix has the same action. The rest is
+# under Space G. The debuggers are set up in languages.toml.
+F5 = ["dap_launch", "dap_continue"]          # Start (choose what), or continue when paused
+# Stop. For Rust and C, Helix's request leaves the program behind until you
+# quit, so this also ends the CodeLLDB that this Helix ($PPID) started. Go has
+# no stop in Helix 25.07: run to the end (F9 off, F5) or quit.
+S-F5 = ["dap_terminate", ":noop %sh{pkill -P $PPID -x codelldb || true}"]
+F6 = [":write", ":debug-start file %{buffer_name}"]   # Save this file and debug it (Python, Go)
+F7 = "dap_variables"                         # Show variables
+S-F7 = "dap_switch_thread"                   # Choose the thread (needed at the first stop in Rust, C and Go)
+F9 = "dap_toggle_breakpoint"                 # Breakpoint on / off (also: click left of the line number)
+F10 = "dap_next"                             # Step over
+F11 = "dap_step_in"                          # Step into
+S-F11 = "dap_step_out"                       # Step out
 C-z = "undo"                                 # Undo (Helix suspend moved off C-z)
 C-a = "select_all"                           # Select all (Helix increment is C-a by default)
 C-c = "yank_to_clipboard"                    # Copy to the system clipboard (`x` first for the whole line)
@@ -83,7 +100,7 @@ C-v = "paste_clipboard_before"               # Paste at cursor
 C-7 = "toggle_comments"                      # What C-/ arrives as in tmux and older terminals
 A-up = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]   # Move line up (expand selection: A-o)
 A-down = ["extend_to_line_bounds", "delete_selection", "paste_after"]                  # Move line down (shrink selection: A-i)
-F5 = ":reload-all"                           # Reload files changed outside Helix (drops unsaved edits; u restores them)
+A-r = ":reload-all"                          # Reload files changed outside Helix (drops unsaved edits; u restores them)
 C-left = "move_prev_word_start"              # Previous word
 C-right = "move_next_word_start"             # Next word
 C-up = "scroll_up"                           # Scroll view up
@@ -100,6 +117,9 @@ C-y = [
 	':set mouse false',
 	':set mouse true',
 ]
+# Official recipe (https://github.com/helix-editor/helix/wiki/Recipes): commit,
+# branch, stage lines. Saves all files first, because it reloads them after.
+C-g = [":write-all", ":insert-output lazygit >/dev/tty", ":redraw", ":reload-all"]
 esc = ["collapse_selection", "keep_primary_selection"]   # Esc also clears selections
 
 # Mirrored under Space so the which-key popup (press Space and pause) shows them.
@@ -108,6 +128,8 @@ t = "buffer_picker"
 n = ":new"
 x = ":buffer-close"
 T = "@:theme<space>"          # theme list: Tab previews the next one, Enter keeps it, Esc cancels
+B = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}"   # who last changed this line
+m = "@:sh make<space>"        # run a make target; its output opens in a popup
 
 [keys.insert]
 C-s = ["normal_mode", ":write"]

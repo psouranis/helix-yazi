@@ -1,6 +1,6 @@
 Helix quick keys   (F1 = searchable everything list, F4 = this popup)
 
-Files   C-p quick open | C-e / C-b explorer | C-s save | F5 reload from disk
+Files   C-p quick open | C-e / C-b explorer | C-s save | A-r reload from disk
         C-t tabs | A-t new tab | A-w close tab | Esc normal mode
 Copy    C-c copy | C-x cut | C-v paste | C-a select all | C-z undo
         x C-c  copy the whole line
@@ -8,6 +8,11 @@ Find    C-f all occurrences of word under cursor (Enter) | C-r regex search
         n / N  next / previous match | Space / search text in all files
 Code    F2 rename symbol | F12 go to definition | F8 next diagnostic
         C-/ comment | A-up / A-down move line | Space s symbols | Space k docs
+Debug   F9 breakpoint | F5 start / continue | F6 save + debug this file (Python, Go)
+        F10 step over | F11 step in | S-F11 step out | F7 variables | S-F5 stop
+        Rust, C, Go: at the first stop press S-F7 and pick the thread
+        Space G  everything else, such as conditions | :debug-eval 'a + b'
+Run     Space m  make target | C-g lazygit (saves all files) | Space B blame line
 Edit    i insert | a append | d delete | c change | y yank | p paste | u / U undo / redo
         x select line | s select regex | C duplicate cursor next line
         C-left / C-right word | C-backspace / C-del delete word (insert)

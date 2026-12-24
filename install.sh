@@ -2,7 +2,8 @@
 # Install the Helix + Yazi setup from this repo.
 # macOS: installs helix, yazi (yazi + ya), glow and the Symbols Nerd Font with
 # Homebrew, then links the configs. Linux: expects hx, yazi, ya and glow on
-# PATH (plus the Symbols Nerd Font), then links the configs.
+# PATH (plus the Symbols Nerd Font), then links the configs. On both, tools.sh
+# adds the debuggers, and on Linux the language servers.
 set -eu
 
 repo=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -29,8 +30,10 @@ Darwin)
     "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
     "$brew" install rust-analyzer pyright ruff gopls shellcheck
     "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server marksman
-    "$brew" install golangci-lint golangci-lint-langserver
+    "$brew" install golangci-lint golangci-lint-langserver delve shfmt
+    "$brew" install dockerfile-language-server docker-compose-langserver
     "$brew" install --cask font-symbols-only-nerd-font
+    "$repo/tools.sh"
     for cmd in hx yazi ya glow; do
         if ! command -v "$cmd" >/dev/null 2>&1; then
             echo "Homebrew finished, but $cmd is not on PATH ($brew_dir)." >&2
@@ -55,16 +58,18 @@ Linux)
     if [ -n "$optional" ]; then
         echo "Note: optional tools not found:$optional (Yazi search/jump/preview helpers)."
     fi
+    "$repo/tools.sh"
     lsp=
     for cmd in rust-analyzer pyright ruff gopls \
         typescript-language-server vscode-json-language-server \
         vscode-css-language-server vscode-html-language-server \
         yaml-language-server bash-language-server taplo lua-language-server marksman \
-        golangci-lint golangci-lint-langserver shellcheck; do
+        golangci-lint golangci-lint-langserver shellcheck shfmt dlv \
+        docker-langserver docker-compose-langserver; do
         command -v "$cmd" >/dev/null 2>&1 || lsp="$lsp $cmd"
     done
     if [ -n "$lsp" ]; then
-        echo "Note: language servers/linters not found:$lsp (Helix LSP features need them on PATH; check with 'hx --health <language>')."
+        echo "Note: language servers, linters or debuggers not found:$lsp (Helix LSP features need them on PATH; check with 'hx --health <language>')."
     fi
     if command -v fc-list >/dev/null 2>&1 && ! fc-list 2>/dev/null | grep -qi 'Symbols Nerd Font'; then
         echo "Note: install the Symbols Nerd Font (ryanoasis/nerd-fonts) for Yazi's icons."

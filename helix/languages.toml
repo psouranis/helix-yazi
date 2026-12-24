@@ -90,3 +90,175 @@ text-width = 80
 # ShellCheck linting for Bash (bash-language-server).
 [language-server.bash-language-server.config]
 shellcheckPath = "shellcheck"
+
+# Debuggers, installed by install.sh. F6 debugs the open file with the template
+# named "file"; F5 lists all templates of the language. "(terminal)" ones run
+# the program in a terminal of its own, for programs that ask for input: that
+# needs hx to run inside tmux.
+
+# --- Python (debugpy). "file" uses the python3 on PATH: start hx inside the
+# project's environment (`uv run hx`), or pick a ".venv" template.
+[[language]]
+name = "python"
+
+[language.debugger]
+name = "debugpy"
+transport = "stdio"
+command = "hx-debugpy"
+
+[[language.debugger.templates]]
+name = "file"
+request = "launch"
+completion = [ { name = "file", completion = "filename" } ]
+args = { program = "{0}", python = "python3", console = "internalConsole" }
+
+[[language.debugger.templates]]
+name = "file (.venv)"
+request = "launch"
+completion = [ { name = "file", completion = "filename" } ]
+args = { program = "{0}", python = ".venv/bin/python", console = "internalConsole" }
+
+[[language.debugger.templates]]
+name = "file (terminal)"
+request = "launch"
+completion = [ { name = "file", completion = "filename" } ]
+args = { program = "{0}", python = "python3", console = "integratedTerminal" }
+
+[[language.debugger.templates]]
+name = "module"
+request = "launch"
+completion = [ "module" ]
+args = { module = "{0}", python = "python3", console = "internalConsole" }
+
+[[language.debugger.templates]]
+name = "pytest"
+request = "launch"
+completion = [ { name = "tests", completion = "filename", default = "tests" } ]
+args = { module = "pytest", args = [ "{0}" ], python = "python3", console = "internalConsole" }
+
+[[language.debugger.templates]]
+name = "pytest (.venv)"
+request = "launch"
+completion = [ { name = "tests", completion = "filename", default = "tests" } ]
+args = { module = "pytest", args = [ "{0}" ], python = ".venv/bin/python", console = "internalConsole" }
+
+# --- Rust, C, C++ (CodeLLDB). It debugs a built program: `cargo build` first,
+# then pick target/debug/<name>.
+[[language]]
+name = "rust"
+
+[language.debugger]
+name = "codelldb"
+transport = "stdio"
+command = "hx-codelldb"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", terminal = "console", sourceLanguages = [ "rust" ] }
+
+[[language.debugger.templates]]
+name = "binary (terminal)"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", terminal = "integrated", sourceLanguages = [ "rust" ] }
+
+[[language.debugger.templates]]
+name = "attach to process"
+request = "attach"
+completion = [ "pid" ]
+args = { pid = "{0}", sourceLanguages = [ "rust" ] }
+
+[[language]]
+name = "c"
+
+[language.debugger]
+name = "codelldb"
+transport = "stdio"
+command = "hx-codelldb"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", terminal = "console" }
+
+[[language.debugger.templates]]
+name = "binary (terminal)"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", terminal = "integrated" }
+
+[[language.debugger.templates]]
+name = "attach to process"
+request = "attach"
+completion = [ "pid" ]
+args = { pid = "{0}" }
+
+[[language]]
+name = "cpp"
+
+[language.debugger]
+name = "codelldb"
+transport = "stdio"
+command = "hx-codelldb"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", terminal = "console" }
+
+[[language.debugger.templates]]
+name = "binary (terminal)"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}", terminal = "integrated" }
+
+[[language.debugger.templates]]
+name = "attach to process"
+request = "attach"
+completion = [ "pid" ]
+args = { pid = "{0}" }
+
+# --- Go (Delve). "file" is for a single-file program, "package" for a folder.
+[[language]]
+name = "go"
+
+[language.debugger]
+name = "go"
+transport = "tcp"
+command = "dlv"
+args = [ "dap" ]
+port-arg = "-l 127.0.0.1:{}"
+
+[[language.debugger.templates]]
+name = "file"
+request = "launch"
+completion = [ { name = "file", completion = "filename" } ]
+args = { mode = "debug", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "package"
+request = "launch"
+completion = [ { name = "folder", completion = "directory", default = "." } ]
+args = { mode = "debug", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "test"
+request = "launch"
+completion = [ { name = "folder", completion = "directory", default = "." } ]
+args = { mode = "test", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { mode = "exec", program = "{0}" }
+
+[[language.debugger.templates]]
+name = "attach to process"
+request = "attach"
+completion = [ "pid" ]
+args = { mode = "local", processId = "{0}" }

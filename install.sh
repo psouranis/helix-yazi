@@ -106,6 +106,7 @@ link "$repo/helix/config.toml" "$HOME/.config/helix/config.toml"
 link "$repo/helix/languages.toml" "$HOME/.config/helix/languages.toml"
 link "$repo/helix/keys.txt" "$HOME/.config/helix/keys.txt"
 link "$repo/helix/themes" "$HOME/.config/helix/themes"
+link "$repo/ignore" "$HOME/.ignore"
 for f in yazi.toml keymap.toml init.lua theme.toml package.toml glow-catppuccin-mocha.json; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done
@@ -113,8 +114,10 @@ done
 echo "==> Yazi plugins and theme (official yazi-rs ones, pinned in package.toml)"
 (cd "$HOME/.config/yazi" && ya pkg install)
 
-echo "==> Local Yazi plugin (live search for F2)"
+echo "==> Local Yazi plugins (live search for F2, hidden caches)"
 mkdir -p "$HOME/.config/yazi/plugins"
-link "$repo/yazi/plugins/live-search.yazi" "$HOME/.config/yazi/plugins/live-search.yazi"
+for p in live-search hide-junk; do
+    link "$repo/yazi/plugins/$p.yazi" "$HOME/.config/yazi/plugins/$p.yazi"
+done
 
 echo "Done. Restart Helix (or :config-reload) and run yazi or hx."

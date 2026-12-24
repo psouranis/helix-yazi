@@ -1,0 +1,13 @@
+# Linked to ~/.ignore: Helix's file lists and `:open`, fd, rg and fzf skip
+# these everywhere under your home folder. To include them once: fd -I, rg -u.
+# Yazi has the same list in yazi/init.lua (it hides dotfiles by itself).
+__pycache__/
+*.py[co]
+*.egg-info/
+node_modules/
+.git/
+.venv/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

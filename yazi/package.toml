@@ -43,5 +43,7 @@ use = "yazi-rs/plugins:smart-paste"
 rev = "67cefda"
 hash = "5be02722d97561b6f7aec22429aa00be"
 
-[flavor]
-deps = []
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-mocha"
+rev = "4c8d706"
+hash = "57d33c9c6107017bf8afc8df186356c5"

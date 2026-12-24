@@ -18,5 +18,5 @@ Learn   gw  jump to any visible word: type its two letters
         Space a  code fixes | gr  references | ]g / [g  next / prev change
 
 Menus   Press a prefix and pause for hints: Space  g  m  [  ]  z
-        Space w windows | :goto N or NG line N | :tutor interactive tutorial
+        Space w windows | :goto N or NG line N | :tutor | :theme then Tab: try themes
 F1      type a command name | %b C-p search bindings | %d word search docs

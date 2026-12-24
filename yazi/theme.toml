@@ -1,195 +1,122 @@
-# Fleet Dark theme for Yazi, matching Helix's built-in `fleet_dark` theme.
-# Palette from Helix's runtime/themes/fleet_dark.toml:
-#   Gray 10 #181818  Gray 15 #1F1F1F  Gray 20 #292929  Gray 50 #383838
-#   Gray 70 #5d5d5d  Gray 80 #767676  Gray 90 #898989  Gray 120 #d1d1d1
-#   Blue #87C3FF  Blue 90 #3691f9  Cyan #82D2CE  Lime #A8CC7C  Pink #E394DC
-#   Orange #E09B70  Yellow #EBC88D  Violet #AF9CFF  Coral #CC7C8A
-#   error #FF5269  warning #FACB66
+# Catppuccin Mocha, from the official yazi-rs flavor (pinned in package.toml).
+# Below: only what the flavor leaves out, plus git colours and minimal icons,
+# in the same palette (https://catppuccin.com/palette).
+
+[flavor]
+dark  = "catppuccin-mocha"
+light = "catppuccin-mocha"
 
 [app]
-overall = { fg = "#d1d1d1", bg = "#181818" }
+overall = { fg = "#cdd6f4", bg = "#1e1e2e" }
 
 [mgr]
-cwd = { fg = "#87C3FF", bold = true }
-
-find_keyword  = { fg = "#EBC88D", bold = true, italic = true, underline = true }
-find_position = { fg = "#E394DC", bg = "reset", bold = true, italic = true }
-
-symlink_target = { fg = "#767676", italic = true }
-
-marker_copied   = { fg = "#A8CC7C", bg = "#A8CC7C" }
-marker_cut      = { fg = "#FF5269", bg = "#FF5269" }
-marker_marked   = { fg = "#E394DC", bg = "#E394DC" }
-marker_selected = { fg = "#EBC88D", bg = "#EBC88D" }
-
-count_copied   = { fg = "#181818", bg = "#A8CC7C" }
-count_cut      = { fg = "#181818", bg = "#FF5269" }
-count_selected = { fg = "#181818", bg = "#EBC88D" }
-
-border_symbol = "│"
-border_style  = { fg = "#5d5d5d" }
-
-[tabs]
-active   = { fg = "#181818", bg = "#87C3FF", bold = true }
-inactive = { fg = "#87C3FF", bg = "#292929" }
-
-[mode]
-normal_main = { fg = "#181818", bg = "#87C3FF", bold = true }
-normal_alt  = { fg = "#87C3FF", bg = "#292929" }
-
-select_main = { fg = "#181818", bg = "#EBC88D", bold = true }
-select_alt  = { fg = "#EBC88D", bg = "#292929" }
-
-unset_main = { fg = "#181818", bg = "#E394DC", bold = true }
-unset_alt  = { fg = "#E394DC", bg = "#292929" }
-
-[status]
-perm_sep   = { fg = "#5d5d5d" }
-perm_type  = { fg = "#87C3FF" }
-perm_read  = { fg = "#EBC88D" }
-perm_write = { fg = "#FF5269" }
-perm_exec  = { fg = "#A8CC7C" }
-
-progress_label  = { bold = true }
-progress_normal = { fg = "#A8CC7C", bg = "#292929" }
-progress_error  = { fg = "#181818", bg = "#FF5269" }
-
-[which]
-border          = { fg = "#87C3FF" }
-cand            = { fg = "#EBC88D" }
-rest            = { fg = "#767676" }
-desc            = { fg = "#82D2CE" }
-separator_style = { fg = "#5d5d5d" }
+symlink_target = { fg = "#7f849c", italic = true }
 
 [confirm]
-border  = { fg = "#87C3FF" }
-title   = { fg = "#87C3FF" }
+border  = { fg = "#89b4fa" }
+title   = { fg = "#89b4fa" }
 btn_yes = { reversed = true }
 
-[spot]
-border   = { fg = "#87C3FF" }
-title    = { fg = "#87C3FF" }
-tbl_col  = { fg = "#87C3FF" }
-tbl_cell = { fg = "#EBC88D", reversed = true }
-
-[notify]
-title_info  = { fg = "#82D2CE" }
-title_warn  = { fg = "#FACB66" }
-title_error = { fg = "#FF5269" }
-
-[pick]
-border = { fg = "#87C3FF" }
-active = { fg = "#E394DC", bold = true }
-
-[input]
-border   = { fg = "#87C3FF" }
-selected = { reversed = true }
-
-[cmp]
-border = { fg = "#87C3FF" }
-active = { reversed = true }
-
-[tasks]
-border  = { fg = "#87C3FF" }
-hovered = { fg = "#E394DC", bold = true }
-
 [help]
-border  = { fg = "#87C3FF" }
-chord   = { fg = "#82D2CE" }
+border  = { fg = "#89b4fa" }
+chord   = { fg = "#94e2d5" }
 hovered = { reversed = true, bold = true }
+
+# The flavor's rules, plus broken links, unreadable files and executables
+# (Yazi takes this list whole: it can't be extended).
+[filetype]
+rules = [
+	{ mime = "**/image/*", fg = "#94e2d5" },
+	{ mime = "**/{audio,video}/*", fg = "#f9e2af" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f5c2e7" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#a6e3a1" },
+	{ mime = "vfs/{absent,stale}", fg = "#9399b2" },
+	{ url = "*", is = "orphan", fg = "#f38ba8" },
+	{ url = "*", is = "exec", fg = "#a6e3a1" },
+	{ url = "*", is = "dummy", bg = "#f38ba8" },
+	{ url = "*/", is = "dummy", bg = "#f38ba8" },
+	{ url = "*/", fg = "#89b4fa" },
+	{ url = "*", fg = "#cdd6f4" },
+]
 
 # yazi-rs git plugin: status colors in the file list.
 [git]
-unknown   = { fg = "#5d5d5d" }
-ignored   = { fg = "#5d5d5d" }
-untracked = { fg = "#EBC88D" }
-unstaged  = { fg = "#E09B70" }
-staged    = { fg = "#A8CC7C" }
-added     = { fg = "#A8CC7C" }
-deleted   = { fg = "#FF5269" }
-updated   = { fg = "#EBC88D" }
+unknown   = { fg = "#6c7086" }
+ignored   = { fg = "#6c7086" }
+untracked = { fg = "#f9e2af" }
+unstaged  = { fg = "#fab387" }
+staged    = { fg = "#a6e3a1" }
+added     = { fg = "#a6e3a1" }
+deleted   = { fg = "#f38ba8" }
+updated   = { fg = "#f9e2af" }
 clean     = {}
 
-[filetype]
-rules = [
-	{ mime = "**/image/*", fg = "#EBC88D" },
-	{ mime = "**/{audio,video}/*", fg = "#E394DC" },
-	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ea4b67" },
-	{ mime = "**/application/{pdf,doc,rtf}", fg = "#82D2CE" },
-	{ mime = "vfs/{absent,stale}", fg = "#767676" },
-	{ url = "*", is = "orphan", bg = "#FF5269" },
-	{ url = "*", is = "exec", fg = "#A8CC7C" },
-	{ url = "*", is = "dummy", bg = "#FF5269" },
-	{ url = "*/", is = "dummy", bg = "#FF5269" },
-	{ url = "*/", fg = "#87C3FF" },
-]
-
-# Minimal Fleet Dark-colored icons (Nerd Font symbols). The default rainbow
-# icon lists are cleared; add entries here to taste.
+# Minimal icons (Nerd Font symbols). The default rainbow icon lists are
+# cleared; add entries here to taste.
 [icon]
 globs = []
 dirs  = []
 files = []
 exts = [
-	{ name = "rs", text = "\ue68b", fg = "#E09B70" },
-	{ name = "py", text = "\ue606", fg = "#EBC88D" },
-	{ name = "pyi", text = "\ue606", fg = "#EBC88D" },
-	{ name = "js", text = "\ue60c", fg = "#EBC88D" },
-	{ name = "mjs", text = "\ue60c", fg = "#EBC88D" },
-	{ name = "cjs", text = "\ue60c", fg = "#EBC88D" },
-	{ name = "jsx", text = "\ue625", fg = "#EBC88D" },
-	{ name = "ts", text = "\ue628", fg = "#87C3FF" },
-	{ name = "tsx", text = "\ue7ba", fg = "#87C3FF" },
-	{ name = "json", text = "\ue60b", fg = "#A8CC7C" },
-	{ name = "jsonc", text = "\ue60b", fg = "#A8CC7C" },
-	{ name = "toml", text = "\ue6b2", fg = "#82D2CE" },
-	{ name = "yaml", text = "\ue615", fg = "#E394DC" },
-	{ name = "yml", text = "\ue615", fg = "#E394DC" },
-	{ name = "md", text = "\uf48a", fg = "#d1d1d1" },
-	{ name = "markdown", text = "\uf48a", fg = "#d1d1d1" },
-	{ name = "sh", text = "\ue795", fg = "#A8CC7C" },
-	{ name = "bash", text = "\ue795", fg = "#A8CC7C" },
-	{ name = "zsh", text = "\ue795", fg = "#A8CC7C" },
-	{ name = "fish", text = "\ue795", fg = "#A8CC7C" },
-	{ name = "lua", text = "\ue620", fg = "#ADD1DE" },
-	{ name = "go", text = "\ue627", fg = "#82D2CE" },
-	{ name = "c", text = "\ue61e", fg = "#d1d1d1" },
-	{ name = "cc", text = "\ue61d", fg = "#d1d1d1" },
-	{ name = "cpp", text = "\ue61d", fg = "#d1d1d1" },
-	{ name = "h", text = "\uf0fd", fg = "#E394DC" },
-	{ name = "hpp", text = "\uf0fd", fg = "#E394DC" },
-	{ name = "html", text = "\ue736", fg = "#E09B70" },
-	{ name = "css", text = "\ue6b8", fg = "#E394DC" },
-	{ name = "scss", text = "\ue603", fg = "#E394DC" },
-	{ name = "java", text = "\ue738", fg = "#CC7C8A" },
-	{ name = "kt", text = "\ue634", fg = "#AF9CFF" },
-	{ name = "php", text = "\ue608", fg = "#AF9CFF" },
-	{ name = "rb", text = "\ue791", fg = "#ea4b67" },
-	{ name = "sql", text = "\ue706", fg = "#82D2CE" },
-	{ name = "txt", text = "\uf15b", fg = "#d1d1d1" },
-	{ name = "lock", text = "\uf023", fg = "#5d5d5d" },
-	{ name = "log", text = "\uf023", fg = "#5d5d5d" },
-	{ name = "png", text = "\ue60d", fg = "#E394DC" },
-	{ name = "jpg", text = "\ue60d", fg = "#E394DC" },
-	{ name = "jpeg", text = "\ue60d", fg = "#E394DC" },
-	{ name = "gif", text = "\ue60d", fg = "#E394DC" },
-	{ name = "webp", text = "\ue60d", fg = "#E394DC" },
-	{ name = "pdf", text = "\ueaeb", fg = "#ea4b67" },
-	{ name = "zip", text = "\uf410", fg = "#EBC88D" },
-	{ name = "gz", text = "\uf410", fg = "#EBC88D" },
-	{ name = "xz", text = "\uf410", fg = "#EBC88D" },
+	{ name = "rs", text = "\ue68b", fg = "#fab387" },
+	{ name = "py", text = "\ue606", fg = "#f9e2af" },
+	{ name = "pyi", text = "\ue606", fg = "#f9e2af" },
+	{ name = "js", text = "\ue60c", fg = "#f9e2af" },
+	{ name = "mjs", text = "\ue60c", fg = "#f9e2af" },
+	{ name = "cjs", text = "\ue60c", fg = "#f9e2af" },
+	{ name = "jsx", text = "\ue625", fg = "#f9e2af" },
+	{ name = "ts", text = "\ue628", fg = "#89b4fa" },
+	{ name = "tsx", text = "\ue7ba", fg = "#89b4fa" },
+	{ name = "json", text = "\ue60b", fg = "#a6e3a1" },
+	{ name = "jsonc", text = "\ue60b", fg = "#a6e3a1" },
+	{ name = "toml", text = "\ue6b2", fg = "#94e2d5" },
+	{ name = "yaml", text = "\ue615", fg = "#f5c2e7" },
+	{ name = "yml", text = "\ue615", fg = "#f5c2e7" },
+	{ name = "md", text = "\uf48a", fg = "#cdd6f4" },
+	{ name = "markdown", text = "\uf48a", fg = "#cdd6f4" },
+	{ name = "sh", text = "\ue795", fg = "#a6e3a1" },
+	{ name = "bash", text = "\ue795", fg = "#a6e3a1" },
+	{ name = "zsh", text = "\ue795", fg = "#a6e3a1" },
+	{ name = "fish", text = "\ue795", fg = "#a6e3a1" },
+	{ name = "lua", text = "\ue620", fg = "#89dceb" },
+	{ name = "go", text = "\ue627", fg = "#94e2d5" },
+	{ name = "c", text = "\ue61e", fg = "#cdd6f4" },
+	{ name = "cc", text = "\ue61d", fg = "#cdd6f4" },
+	{ name = "cpp", text = "\ue61d", fg = "#cdd6f4" },
+	{ name = "h", text = "\uf0fd", fg = "#f5c2e7" },
+	{ name = "hpp", text = "\uf0fd", fg = "#f5c2e7" },
+	{ name = "html", text = "\ue736", fg = "#fab387" },
+	{ name = "css", text = "\ue6b8", fg = "#f5c2e7" },
+	{ name = "scss", text = "\ue603", fg = "#f5c2e7" },
+	{ name = "java", text = "\ue738", fg = "#eba0ac" },
+	{ name = "kt", text = "\ue634", fg = "#cba6f7" },
+	{ name = "php", text = "\ue608", fg = "#cba6f7" },
+	{ name = "rb", text = "\ue791", fg = "#f38ba8" },
+	{ name = "sql", text = "\ue706", fg = "#94e2d5" },
+	{ name = "txt", text = "\uf15b", fg = "#cdd6f4" },
+	{ name = "lock", text = "\uf023", fg = "#6c7086" },
+	{ name = "log", text = "\uf023", fg = "#6c7086" },
+	{ name = "png", text = "\ue60d", fg = "#f5c2e7" },
+	{ name = "jpg", text = "\ue60d", fg = "#f5c2e7" },
+	{ name = "jpeg", text = "\ue60d", fg = "#f5c2e7" },
+	{ name = "gif", text = "\ue60d", fg = "#f5c2e7" },
+	{ name = "webp", text = "\ue60d", fg = "#f5c2e7" },
+	{ name = "pdf", text = "\ueaeb", fg = "#f38ba8" },
+	{ name = "zip", text = "\uf410", fg = "#f9e2af" },
+	{ name = "gz", text = "\uf410", fg = "#f9e2af" },
+	{ name = "xz", text = "\uf410", fg = "#f9e2af" },
 ]
 conds = [
-	{ if = "orphan", text = "\uf127", fg = "#E394DC" },
-	{ if = "link", text = "\uf481", fg = "#E394DC" },
-	{ if = "block", text = "\uf0c9", fg = "#EBC88D" },
-	{ if = "char", text = "\uf1c0", fg = "#EBC88D" },
-	{ if = "fifo", text = "\uf1d1", fg = "#EBC88D" },
-	{ if = "sock", text = "\uf1e4", fg = "#EBC88D" },
-	{ if = "sticky", text = "\uf08d", fg = "#EBC88D" },
-	{ if = "dummy", text = "\uf057", fg = "#FF5269" },
-	{ if = "dir & hovered", text = "\ue5fe", fg = "#E09B70" },
-	{ if = "dir", text = "\ue5ff", fg = "#87C3FF" },
-	{ if = "exec", text = "\uf489", fg = "#A8CC7C" },
-	{ if = "!dir", text = "\uf15b", fg = "#d1d1d1" },
+	{ if = "orphan", text = "\uf127", fg = "#f5c2e7" },
+	{ if = "link", text = "\uf481", fg = "#f5c2e7" },
+	{ if = "block", text = "\uf0c9", fg = "#f9e2af" },
+	{ if = "char", text = "\uf1c0", fg = "#f9e2af" },
+	{ if = "fifo", text = "\uf1d1", fg = "#f9e2af" },
+	{ if = "sock", text = "\uf1e4", fg = "#f9e2af" },
+	{ if = "sticky", text = "\uf08d", fg = "#f9e2af" },
+	{ if = "dummy", text = "\uf057", fg = "#f38ba8" },
+	{ if = "dir & hovered", text = "\ue5fe", fg = "#fab387" },
+	{ if = "dir", text = "\ue5ff", fg = "#89b4fa" },
+	{ if = "exec", text = "\uf489", fg = "#a6e3a1" },
+	{ if = "!dir", text = "\uf15b", fg = "#cdd6f4" },
 ]

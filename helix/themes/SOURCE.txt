@@ -1,0 +1,4 @@
+Unmodified copies from Helix's own runtime/themes (MPL-2.0; licenses/ holds
+the ones with their own), at commit
+https://github.com/helix-editor/helix/tree/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4/runtime/themes
+They are newer than Helix 25.07.1. Once a release ships them, delete this folder.

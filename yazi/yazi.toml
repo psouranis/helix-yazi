@@ -28,12 +28,13 @@ run = "git"
 group = "git"
 
 # Markdown preview with glow, via the official yazi-rs piper plugin
-# (installed with `ya pkg add yazi-rs/plugins:piper`). Uses the Fleet Dark
-# glamour style in glow-fleet-dark.json instead of glow's default palette.
+# (installed with `ya pkg add yazi-rs/plugins:piper`). Uses the official
+# Catppuccin style (github.com/catppuccin/glamour) with its background and no margin:
+# otherwise previews show the terminal's own background as a dark box.
 [[plugin.prepend_previewers]]
 url = "*.md"
-run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-fleet-dark.json" "$1"'
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-catppuccin-mocha.json" "$1"'
 
 [[plugin.prepend_previewers]]
 url = "*.markdown"
-run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-fleet-dark.json" "$1"'
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-catppuccin-mocha.json" "$1"'

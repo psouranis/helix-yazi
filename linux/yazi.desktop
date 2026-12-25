@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Yazi
+GenericName=File Manager
+Comment=Browse files and open them in Helix
+# A Ghostty window with a class of its own, so that it gets its own dock icon.
+# The background is Catppuccin Mocha's, so that no frame shows around Yazi.
+# Through zsh, because its PATH is where Helix finds the language servers.
+Exec=ghostty --class=io.github.sxyazi.yazi --working-directory=home --maximize=true --background=1e1e2e -e zsh -ic "exec yazi \\"\\$@\\"" yazi %f
+Icon=yazi
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.sxyazi.yazi
+MimeType=inode/directory;
+Categories=System;FileTools;FileManager;
+Keywords=file;manager;explorer;helix;hx;editor;

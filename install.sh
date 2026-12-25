@@ -122,4 +122,19 @@ for p in live-search hide-junk; do
     link "$repo/yazi/plugins/$p.yazi" "$HOME/.config/yazi/plugins/$p.yazi"
 done
 
+if [ "$(uname -s)" = Linux ] && command -v ghostty >/dev/null 2>&1 && command -v zsh >/dev/null 2>&1; then
+    echo "==> Yazi in the app menu (opens in Ghostty)"
+    apps=${XDG_DATA_HOME:-$HOME/.local/share}/applications
+    icons=${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor
+    mkdir -p "$apps" "$icons/256x256/apps"
+    link "$repo/linux/yazi.desktop" "$apps/yazi.desktop"
+    link "$repo/linux/yazi.png" "$icons/256x256/apps/yazi.png"
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database "$apps"
+    fi
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -qft "$icons"
+    fi
+fi
+
 echo "Done. Restart Helix (or :config-reload) and run yazi or hx."

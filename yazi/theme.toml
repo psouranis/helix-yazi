@@ -10,7 +10,16 @@ light = "catppuccin-mocha"
 overall = { fg = "#cdd6f4", bg = "#1e1e2e" }
 
 [mgr]
+cwd            = { fg = "#89b4fa", bold = true }
+border_style   = { fg = "#45475a" }
 symlink_target = { fg = "#7f849c", italic = true }
+
+# The file under the cursor: its own colour stays, on a purple bar like the
+# selection in Helix.
+[indicator]
+current = { bg = "#5b4a8a", bold = true }
+parent  = { bg = "#313244", bold = true }
+preview = { bg = "#313244" }
 
 [confirm]
 border  = { fg = "#89b4fa" }
@@ -55,8 +64,26 @@ clean     = {}
 # cleared; add entries here to taste.
 [icon]
 globs = []
-dirs  = []
-files = []
+dirs  = [
+	{ name = ".git", text = "\ue5fb", fg = "#fab387" },
+	{ name = ".github", text = "\ue5fd", fg = "#cba6f7" },
+	{ name = ".config", text = "\ue5fc", fg = "#94e2d5" },
+	{ name = "Desktop", text = "\uf108", fg = "#89b4fa" },
+	{ name = "Documents", text = "\uf401", fg = "#89b4fa" },
+	{ name = "Downloads", text = "\uf498", fg = "#a6e3a1" },
+	{ name = "Music", text = "\uf025", fg = "#f5c2e7" },
+	{ name = "Pictures", text = "\ue244", fg = "#94e2d5" },
+	{ name = "Videos", text = "\uf447", fg = "#f9e2af" },
+]
+files = [
+	{ name = ".gitignore", text = "\ue702", fg = "#fab387" },
+	{ name = "dockerfile", text = "\U000f0868", fg = "#89b4fa" },
+	{ name = "compose.yml", text = "\U000f0868", fg = "#89b4fa" },
+	{ name = "docker-compose.yml", text = "\U000f0868", fg = "#89b4fa" },
+	{ name = "makefile", text = "\ue779", fg = "#cba6f7" },
+	{ name = "readme.md", text = "\U000f00ba", fg = "#f9e2af" },
+	{ name = "license", text = "\ue60a", fg = "#f9e2af" },
+]
 exts = [
 	{ name = "rs", text = "\ue68b", fg = "#fab387" },
 	{ name = "py", text = "\ue606", fg = "#f9e2af" },

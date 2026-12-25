@@ -91,6 +91,99 @@ on = [ "g", "l" ]
 run = "shell --block -- lazygit"
 desc = "Open lazygit here"
 
+# F4: the keys worth knowing, in a popup. Each is on its real key, so F4 only
+# shows them: later you leave it out. Keep the runs the same as the real keys.
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "<F2>" ]
+run = "plugin live-search"
+desc = "Open file (search as you type)"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "S" ]
+run = "search --via=rg"
+desc = "Find text in files"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "z" ]
+run = "plugin fzf"
+desc = "Jump anywhere (fzf)"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "Z" ]
+run = "plugin zoxide"
+desc = "Projects you visit often"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "f" ]
+run = "filter --smart"
+desc = "Filter this folder"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "." ]
+run = "hidden toggle"
+desc = "Hidden files on / off"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "<Space>" ]
+run = [ "toggle", "arrow 1" ]
+desc = "Select"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "y" ]
+run = "yank"
+desc = "Copy"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "x" ]
+run = "yank --cut"
+desc = "Cut"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "p" ]
+run = "plugin smart-paste"
+desc = "Paste"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "d" ]
+run = "remove"
+desc = "Trash"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "r" ]
+run = "rename --cursor=before_ext"
+desc = "Rename"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "a" ]
+run = "create"
+desc = "New file (name/ = folder)"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "t", "t" ]
+run = "tab_create --current"
+desc = "New tab (1-9 to switch)"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "T" ]
+run = "plugin toggle-pane max-preview"
+desc = "Big preview on / off"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "<Tab>" ]
+run = "spot"
+desc = "Details of this file"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "!" ]
+run = 'shell "$SHELL" --block'
+desc = "Terminal here (exit = back)"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "?" ]
+run = "help"
+desc = "Every key"
+
 # Single Esc closes/cancels any input box (including F2 live search).
 [[input.prepend_keymap]]
 on = "<Esc>"

@@ -4,7 +4,7 @@
 
 [[language]]
 name = "python"
-language-servers = ["pyright", "ruff"]      # pyright: types/checker; ruff: lint + format
+language-servers = ["typos", "pyright", "ruff"]      # pyright: types/checker; ruff: lint + format
 auto-format = true
 
 [language-server.rust-analyzer.config.check]
@@ -12,80 +12,108 @@ command = "clippy"                         # Rust checker/linter via rust-analyz
 
 [[language]]
 name = "rust"
+language-servers = ["typos", "rust-analyzer"]
 auto-format = true
 
 [[language]]
 name = "go"
-language-servers = ["gopls", "golangci-lint-lsp"]
+language-servers = ["typos", "gopls", "golangci-lint-lsp"]
 auto-format = true
 
 [[language]]
 name = "typescript"
-language-servers = ["typescript-language-server"]
+language-servers = ["typos", "typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "tsx"
-language-servers = ["typescript-language-server"]
+language-servers = ["typos", "typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "javascript"
-language-servers = ["typescript-language-server"]
+language-servers = ["typos", "typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "jsx"
-language-servers = ["typescript-language-server"]
+language-servers = ["typos", "typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "json"
-language-servers = ["vscode-json-language-server"]
+language-servers = ["typos", "vscode-json-language-server"]
 auto-format = true
 
 [[language]]
 name = "jsonc"
-language-servers = ["vscode-json-language-server"]
+language-servers = ["typos", "vscode-json-language-server"]
 auto-format = true
 
 [[language]]
 name = "css"
-language-servers = ["vscode-css-language-server"]
+language-servers = ["typos", "vscode-css-language-server"]
 auto-format = true
 
 [[language]]
 name = "scss"
-language-servers = ["vscode-css-language-server"]
+language-servers = ["typos", "vscode-css-language-server"]
 auto-format = true
 
 [[language]]
 name = "html"
-language-servers = ["vscode-html-language-server"]
+language-servers = ["typos", "vscode-html-language-server"]
 auto-format = true
 
 [[language]]
 name = "yaml"
-language-servers = ["yaml-language-server"]
+language-servers = ["typos", "yaml-language-server"]
 
 [[language]]
 name = "bash"
-language-servers = ["bash-language-server"]
+language-servers = ["typos", "bash-language-server"]
 
 [[language]]
 name = "toml"
-language-servers = ["taplo"]
+language-servers = ["typos", "taplo"]
 auto-format = true
 
 [[language]]
 name = "lua"
-language-servers = ["lua-language-server"]
+language-servers = ["typos", "lua-language-server"]
 
 [[language]]
 name = "markdown"
-language-servers = ["marksman"]
+language-servers = ["typos", "marksman"]
 soft-wrap.wrap-at-text-width = true
 text-width = 80
+
+# These keep Helix's own servers and only add the spell checker.
+[[language]]
+name = "c"
+language-servers = ["typos", "clangd"]
+
+[[language]]
+name = "cpp"
+language-servers = ["typos", "clangd"]
+
+[[language]]
+name = "dockerfile"
+language-servers = ["typos", "docker-langserver"]
+
+[[language]]
+name = "docker-compose"
+language-servers = ["typos", "docker-compose-langserver", "yaml-language-server"]
+
+[[language]]
+name = "git-commit"
+language-servers = ["typos"]
+
+# Spell checker for code: it only knows common misspellings, so names are
+# rarely flagged. Space a fixes one: it is first in every list above so that
+# its fix comes first. A project can allow words in _typos.toml.
+[language-server.typos]
+command = "typos-lsp"
 
 # ShellCheck linting for Bash (bash-language-server).
 [language-server.bash-language-server.config]

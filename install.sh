@@ -32,6 +32,7 @@ Darwin)
     "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server marksman
     "$brew" install golangci-lint golangci-lint-langserver delve shfmt
     "$brew" install dockerfile-language-server docker-compose-langserver
+    "$brew" install typos-lsp
     "$brew" install --cask font-symbols-only-nerd-font
     "$repo/tools.sh"
     for cmd in hx yazi ya glow; do
@@ -65,7 +66,8 @@ Linux)
         vscode-css-language-server vscode-html-language-server \
         yaml-language-server bash-language-server taplo lua-language-server marksman \
         golangci-lint golangci-lint-langserver shellcheck shfmt dlv \
-        docker-langserver docker-compose-langserver; do
+        docker-langserver docker-compose-langserver \
+        typos-lsp; do
         command -v "$cmd" >/dev/null 2>&1 || lsp="$lsp $cmd"
     done
     if [ -n "$lsp" ]; then

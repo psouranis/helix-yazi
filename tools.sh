@@ -119,6 +119,17 @@ if [ "$os" = Linux ]; then
         gunzip "$tmp/taplo.gz"
         install -m755 "$tmp/taplo" "$bin/taplo"
     fi
+    if ! have typos-lsp; then
+        echo "==> typos-lsp (spell checker)"
+        case $arch in
+        x64) a=x86_64 sum=cdd113975772a51362b9a56a162c532ee75b73700bcb3c1205618ed9a4726d27 ;;
+        arm64) a=aarch64 sum=494871f9d95e146ebf1ad2ccdd5f0149729c68f2124d548f25f1d225b5b56e05 ;;
+        esac
+        fetch "https://github.com/tekumara/typos-lsp/releases/download/v0.1.59/typos-lsp-v0.1.59-$a-unknown-linux-gnu.tar.gz" \
+            "$sum" "$tmp/typos.tgz"
+        tar xzf "$tmp/typos.tgz" -C "$tmp" typos-lsp
+        install -m755 "$tmp/typos-lsp" "$bin/typos-lsp"
+    fi
     if ! have marksman; then
         echo "==> marksman (Markdown)"
         case $arch in

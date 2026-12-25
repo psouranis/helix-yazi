@@ -103,7 +103,7 @@ link "$repo/helix/languages.toml" "$HOME/.config/helix/languages.toml"
 link "$repo/helix/keys.txt" "$HOME/.config/helix/keys.txt"
 link "$repo/helix/themes" "$HOME/.config/helix/themes"
 link "$repo/ignore" "$HOME/.ignore"
-for f in yazi.toml keymap.toml init.lua package.toml; do
+for f in yazi.toml keymap.toml init.lua package.toml helix-window.sh; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done
 

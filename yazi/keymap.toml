@@ -13,6 +13,14 @@ on = "o"
 run = "plugin smart-enter"
 desc = "Enter the folder, or open the file in Helix"
 
+# The same in a window of its own, and Yazi stays as it is. Also takes several
+# selected files, or a folder. YAZI_WINDOW is only for Yazi's window (init.lua).
+[[mgr.prepend_keymap]]
+on = "e"
+run = 'shell --orphan -- env -u YAZI_WINDOW ghostty --window-width=140 --window-height=50 -e hx %s'
+desc = "Open in Helix, in a new window"
+for = "linux"
+
 # Backspace goes up one folder, like `h` and the left arrow (in an input box
 # it still deletes text).
 [[mgr.prepend_keymap]]
@@ -109,6 +117,12 @@ desc = "Open lazygit here"
 on = [ "<F4>", "<F2>" ]
 run = "plugin live-search"
 desc = "Open file (search as you type)"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "e" ]
+run = 'shell --orphan -- env -u YAZI_WINDOW ghostty --window-width=140 --window-height=50 -e hx %s'
+desc = "Open in Helix, in a new window"
+for = "linux"
 
 [[mgr.prepend_keymap]]
 on = [ "<F4>", "S" ]

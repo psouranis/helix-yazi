@@ -60,6 +60,9 @@ local HINTS = {
 	{ "g l", "lazygit" },
 	{ "!", "terminal" },
 }
+if ya.target_os() == "linux" then -- like the key itself (keymap.toml)
+	table.insert(HINTS, 2, { "e", "Helix window" })
+end
 Header:children_add(function(self)
 	local spans, room = {}, self._area.w * 0.6
 	for _, hint in ipairs(HINTS) do

@@ -1,0 +1,23 @@
+# Catppuccin Mocha, with what a Helix learner has to see made obvious: the
+# mode, the selection and the jump labels.
+inherits = "catppuccin_mocha"
+
+"ui.selection.primary" = { bg = "sel_main" }
+"ui.selection" = { bg = "sel_other" }
+
+"ui.statusline.normal" = { fg = "base", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "base", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "base", bg = "peach", modifiers = ["bold"] }
+"ui.cursor.primary.normal" = { fg = "base", bg = "blue" }
+"ui.cursor.primary.select" = { fg = "base", bg = "peach" }
+"ui.cursor.normal" = { fg = "base", bg = "teal" }
+"ui.cursor.select" = { fg = "base", bg = "yellow" }
+
+"ui.virtual.jump-label" = { fg = "base", bg = "yellow", modifiers = ["bold"] }
+"ui.linenr.selected" = { fg = "peach", modifiers = ["bold"] }
+"ui.popup.info" = { fg = "mauve", bg = "mantle" }
+"ui.text.info" = { fg = "text", bg = "mantle" }
+
+[palette]
+sel_main = "#5b4a8a"
+sel_other = "#2f5d62"

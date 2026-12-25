@@ -2,7 +2,7 @@
 # then yours (the role never overwrites it). After a change: `:config-reload`.
 # Learn the keys: `hx --tutor`. Every option: https://docs.helix-editor.com/configuration.html
 
-theme = "catppuccin_mocha"     # built in; try others live with Space T
+theme = "mocha-learn"          # Catppuccin Mocha, clearer (themes/); try others live with Space T
 
 [editor]
 line-number = "relative"      # jump with counts: 5j, 12k
@@ -17,6 +17,7 @@ completion-trigger-len = 1
 completion-timeout = 5        # suggestions while typing, without the pause
 idle-timeout = 250
 scrolloff = 8                 # keep lines of context around the cursor
+jump-label-alphabet = "fjdkslaghrueiwoqptyvncmxzb"   # gw: easy keys first
 popup-border = "all"          # framed pickers, menus and popups
 
 [editor.cursor-shape]
@@ -25,6 +26,9 @@ insert = "bar"
 select = "underline"
 
 [editor.statusline]
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
 left = ["mode", "spinner", "version-control", "file-name", "file-modification-indicator", "read-only-indicator"]
 center = ["separator"]
 # The only separator shown, so it serves as a permanent reminder. A narrow window

@@ -55,24 +55,6 @@ install_with() {
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# --- Rust, C and C++: CodeLLDB
-codelldb=1.12.3
-if [ ! -x "$share/codelldb-$codelldb/adapter/codelldb" ]; then
-    echo "==> CodeLLDB $codelldb"
-    case "$os-$arch" in
-    Linux-x64) sum=1cd7f386598022b51a5b93b9ffa23e812b23f519cfe1833384ec4bef4bfd1be1 ;;
-    Linux-arm64) sum=0887f67d440554617894266f80706b700907c36b95e6e49d23b95a0e05318101 ;;
-    Darwin-x64) sum=e25cc716b94c62c07fec268ff2785d2b797245b160502baef8b9c970a0c4d8e8 ;;
-    Darwin-arm64) sum=2f114a990e1b368dd1dbd33c80c0e719767af2d228391ec0df0571c957f9ac91 ;;
-    esac
-    platform=$(echo "$os" | tr '[:upper:]' '[:lower:]')-$arch
-    fetch "https://github.com/vadimcn/codelldb/releases/download/v$codelldb/codelldb-$platform.vsix" \
-        "$sum" "$tmp/codelldb.zip"
-    unzip -q "$tmp/codelldb.zip" 'extension/adapter/*' 'extension/lldb/*' 'extension/lang_support/*' -d "$tmp"
-    mv "$tmp/extension" "$share/codelldb-$codelldb"
-fi
-launcher hx-codelldb "$share/codelldb-$codelldb/adapter/codelldb"
-
 # --- Python: debugpy. It gets a session of its own (setsid): otherwise it
 # takes the terminal's keyboard for the debugged program and Helix freezes.
 debugpy=1.8.23
@@ -92,22 +74,27 @@ chmod +x "$bin/hx-debugpy"
 if [ "$os" = Linux ]; then
     # Delve 1.25 debugs programs built with Go 1.22 to 1.25.
     install_with dlv go install github.com/go-delve/delve/cmd/dlv@v1.25.2
-    install_with golangci-lint-langserver go install github.com/nametake/golangci-lint-langserver@v0.0.12
-    install_with shellcheck pipx install shellcheck-py==0.12.0.1
-    install_with shfmt pipx install shfmt-py==4.3.0
-    install_with docker-langserver bun add --global dockerfile-language-server-nodejs@0.15.0
     install_with docker-compose-langserver bun add --global @microsoft/compose-language-service@1.0.0
 
-    if ! have golangci-lint; then
-        echo "==> golangci-lint"
+    if ! have shellcheck; then
+        echo "==> shellcheck"
         case $arch in
-        x64) a=amd64 sum=9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758 ;;
-        arm64) a=arm64 sum=528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066 ;;
+        x64) a=x86_64 sum=11b3672390576d2dc9d7172d52d51a90f917100b07e0f840a1a96bcc6bc9294e ;;
+        arm64) a=aarch64 sum=67c620344c90f87fe229844d537bc45499c9e6bb93efeb136d0ccf05b6f51aed ;;
         esac
-        fetch "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-$a.tar.gz" \
-            "$sum" "$tmp/golangci.tgz"
-        tar xzf "$tmp/golangci.tgz" -C "$tmp"
-        install -m755 "$tmp/golangci-lint-2.16.0-linux-$a/golangci-lint" "$bin/golangci-lint"
+        fetch "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.$a.tar.gz" \
+            "$sum" "$tmp/shellcheck.tgz"
+        tar xzf "$tmp/shellcheck.tgz" -C "$tmp"
+        install -m755 "$tmp/shellcheck-v0.12.0/shellcheck" "$bin/shellcheck"
+    fi
+    if ! have shfmt; then
+        echo "==> shfmt"
+        case $arch in
+        x64) a=amd64 sum=f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41 ;;
+        arm64) a=arm64 sum=80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a ;;
+        esac
+        fetch "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_$a" "$sum" "$tmp/shfmt"
+        install -m755 "$tmp/shfmt" "$bin/shfmt"
     fi
     if ! have taplo; then
         echo "==> taplo (TOML)"
@@ -118,27 +105,6 @@ if [ "$os" = Linux ]; then
         fetch "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-$a.gz" "$sum" "$tmp/taplo.gz"
         gunzip "$tmp/taplo.gz"
         install -m755 "$tmp/taplo" "$bin/taplo"
-    fi
-    if ! have typos-lsp; then
-        echo "==> typos-lsp (spell checker)"
-        case $arch in
-        x64) a=x86_64 sum=cdd113975772a51362b9a56a162c532ee75b73700bcb3c1205618ed9a4726d27 ;;
-        arm64) a=aarch64 sum=494871f9d95e146ebf1ad2ccdd5f0149729c68f2124d548f25f1d225b5b56e05 ;;
-        esac
-        fetch "https://github.com/tekumara/typos-lsp/releases/download/v0.1.59/typos-lsp-v0.1.59-$a-unknown-linux-gnu.tar.gz" \
-            "$sum" "$tmp/typos.tgz"
-        tar xzf "$tmp/typos.tgz" -C "$tmp" typos-lsp
-        install -m755 "$tmp/typos-lsp" "$bin/typos-lsp"
-    fi
-    if ! have marksman; then
-        echo "==> marksman (Markdown)"
-        case $arch in
-        x64) sum=17fefa47545f798cea8b92fe28a4a1e12c9bde016035c0f040a9cca363ca2f84 ;;
-        arm64) sum=63ee15f8e766cdc1dc9546a15755077af7adf02b46777eb3b579e9ad1b79e7d0 ;;
-        esac
-        fetch "https://github.com/artempyanykh/marksman/releases/download/2026-12-18/marksman-linux-$arch" \
-            "$sum" "$tmp/marksman"
-        install -m755 "$tmp/marksman" "$bin/marksman"
     fi
     if ! have lua-language-server; then
         echo "==> lua-language-server"

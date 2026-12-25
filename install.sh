@@ -29,10 +29,8 @@ Darwin)
     echo "==> Homebrew: helix, yazi, glow, Symbols Nerd Font, Yazi tools, language servers"
     "$brew" install helix yazi glow fzf zoxide fd ripgrep bat ffmpeg poppler sevenzip jq lazygit
     "$brew" install rust-analyzer pyright ruff gopls shellcheck
-    "$brew" install typescript-language-server vscode-langservers-extracted yaml-language-server bash-language-server taplo lua-language-server marksman
-    "$brew" install golangci-lint golangci-lint-langserver delve shfmt
-    "$brew" install dockerfile-language-server docker-compose-langserver
-    "$brew" install typos-lsp
+    "$brew" install typescript-language-server yaml-language-server bash-language-server taplo lua-language-server
+    "$brew" install delve shfmt docker-compose-langserver
     "$brew" install --cask font-symbols-only-nerd-font
     "$repo/tools.sh"
     for cmd in hx yazi ya glow; do
@@ -62,12 +60,8 @@ Linux)
     "$repo/tools.sh"
     lsp=
     for cmd in rust-analyzer pyright ruff gopls \
-        typescript-language-server vscode-json-language-server \
-        vscode-css-language-server vscode-html-language-server \
-        yaml-language-server bash-language-server taplo lua-language-server marksman \
-        golangci-lint golangci-lint-langserver shellcheck shfmt dlv \
-        docker-langserver docker-compose-langserver \
-        typos-lsp; do
+        typescript-language-server yaml-language-server bash-language-server \
+        taplo lua-language-server shellcheck shfmt dlv docker-compose-langserver; do
         command -v "$cmd" >/dev/null 2>&1 || lsp="$lsp $cmd"
     done
     if [ -n "$lsp" ]; then

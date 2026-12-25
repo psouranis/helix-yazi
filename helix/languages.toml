@@ -1,10 +1,10 @@
-# Helix language settings for this setup: Python, Rust, Go, Web/JS/TS,
-# JSON, CSS, HTML, YAML, Bash, TOML, Lua and Markdown. The language servers
-# are installed by install.sh on macOS (Homebrew). `hx --health` shows what is found.
+# Helix language settings for this setup: Python, Rust, Go, JavaScript and
+# TypeScript, YAML, Bash, TOML and Lua. install.sh installs the language
+# servers on macOS (Homebrew). `hx --health` shows what is found.
 
 [[language]]
 name = "python"
-language-servers = ["typos", "pyright", "ruff"]      # pyright: types/checker; ruff: lint + format
+language-servers = ["pyright", "ruff"]      # pyright: types/checker; ruff: lint + format
 auto-format = true
 
 [language-server.rust-analyzer.config.check]
@@ -12,108 +12,81 @@ command = "clippy"                         # Rust checker/linter via rust-analyz
 
 [[language]]
 name = "rust"
-language-servers = ["typos", "rust-analyzer"]
+language-servers = ["rust-analyzer"]
 auto-format = true
 
 [[language]]
 name = "go"
-language-servers = ["typos", "gopls", "golangci-lint-lsp"]
+language-servers = ["gopls"]
 auto-format = true
 
 [[language]]
 name = "typescript"
-language-servers = ["typos", "typescript-language-server"]
+language-servers = ["typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "tsx"
-language-servers = ["typos", "typescript-language-server"]
+language-servers = ["typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "javascript"
-language-servers = ["typos", "typescript-language-server"]
+language-servers = ["typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "jsx"
-language-servers = ["typos", "typescript-language-server"]
-auto-format = true
-
-[[language]]
-name = "json"
-language-servers = ["typos", "vscode-json-language-server"]
-auto-format = true
-
-[[language]]
-name = "jsonc"
-language-servers = ["typos", "vscode-json-language-server"]
-auto-format = true
-
-[[language]]
-name = "css"
-language-servers = ["typos", "vscode-css-language-server"]
-auto-format = true
-
-[[language]]
-name = "scss"
-language-servers = ["typos", "vscode-css-language-server"]
-auto-format = true
-
-[[language]]
-name = "html"
-language-servers = ["typos", "vscode-html-language-server"]
+language-servers = ["typescript-language-server"]
 auto-format = true
 
 [[language]]
 name = "yaml"
-language-servers = ["typos", "yaml-language-server"]
+language-servers = ["yaml-language-server"]
 
 [[language]]
 name = "bash"
-language-servers = ["typos", "bash-language-server"]
+language-servers = ["bash-language-server"]
 
 [[language]]
 name = "toml"
-language-servers = ["typos", "taplo"]
+language-servers = ["taplo"]
 auto-format = true
 
 [[language]]
 name = "lua"
-language-servers = ["typos", "lua-language-server"]
+language-servers = ["lua-language-server"]
 
 [[language]]
-name = "markdown"
-language-servers = ["typos", "marksman"]
+name = "markdown"                          # uses marksman where it is installed; install.sh leaves it out
 soft-wrap.wrap-at-text-width = true
 text-width = 80
 
-# These keep Helix's own servers and only add the spell checker.
+# Colours only, no language server: this setup leaves out the small, independent
+# projects that make the ones for these.
 [[language]]
-name = "c"
-language-servers = ["typos", "clangd"]
+name = "json"
+language-servers = []
 
 [[language]]
-name = "cpp"
-language-servers = ["typos", "clangd"]
+name = "jsonc"
+language-servers = []
+
+[[language]]
+name = "css"
+language-servers = []
+
+[[language]]
+name = "scss"
+language-servers = []
+
+[[language]]
+name = "html"
+language-servers = []
 
 [[language]]
 name = "dockerfile"
-language-servers = ["typos", "docker-langserver"]
-
-[[language]]
-name = "docker-compose"
-language-servers = ["typos", "docker-compose-langserver", "yaml-language-server"]
-
-[[language]]
-name = "git-commit"
-language-servers = ["typos"]
-
-# Spell checker for code: it only knows common misspellings, so names are
-# rarely flagged. Space a fixes one: it is first in every list above so that
-# its fix comes first. A project can allow words in _typos.toml.
-[language-server.typos]
-command = "typos-lsp"
+language-servers = []
 
 # ShellCheck linting for Bash (bash-language-server).
 [language-server.bash-language-server.config]
@@ -171,7 +144,8 @@ completion = [ { name = "tests", completion = "filename", default = "tests" } ]
 args = { module = "pytest", args = [ "{0}" ], python = ".venv/bin/python", console = "internalConsole" }
 
 # --- Rust, C, C++ (CodeLLDB). It debugs a built program: `cargo build` first,
-# then pick target/debug/<name>.
+# then pick target/debug/<name>. install.sh leaves CodeLLDB out, so this only
+# works where it is installed by hand, as hx-codelldb.
 [[language]]
 name = "rust"
 

@@ -119,9 +119,9 @@ echo "==> Yazi plugins and theme (official yazi-rs ones, pinned in package.toml)
 echo "==> Yazi themes (F3 picks one)"
 python3 "$repo/yazi/themes.py" "$HOME/.config/yazi"
 
-echo "==> Local Yazi plugins (live search for F2, hidden caches)"
+echo "==> Local Yazi plugins (live search for F2, hidden caches, recent projects)"
 mkdir -p "$HOME/.config/yazi/plugins"
-for p in live-search hide-junk; do
+for p in live-search hide-junk recent; do
     link "$repo/yazi/plugins/$p.yazi" "$HOME/.config/yazi/plugins/$p.yazi"
 done
 

@@ -16,6 +16,9 @@ require("toggle-pane"):entry("min-parent")
 -- Lua patterns; the `ignore` file has the same list for Helix, fd and rg.
 require("hide-junk"):setup { "^__pycache__$", "%.py[co]$", "%.egg%-info$", "^node_modules$" }
 
+-- Local plugin: remembers the Git projects you enter (R lists them).
+require("recent"):setup()
+
 -- Official yazi-rs mime-ext plugin: faster MIME detection by extension.
 require("mime-ext"):setup()
 
@@ -52,7 +55,7 @@ local HINTS = {
 	{ "F4", "keys" },
 	{ "F2", "open file" },
 	{ "S", "find text" },
-	{ "Z", "projects" },
+	{ "R", "projects" },
 	{ "F3", "themes" },
 	{ "g l", "lazygit" },
 	{ "!", "terminal" },

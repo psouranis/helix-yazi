@@ -84,6 +84,12 @@ on = [ "g", "r" ]
 run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"'
 desc = "Go to the Git repository root"
 
+# recent (local plugin): your Git projects, the latest first.
+[[mgr.prepend_keymap]]
+on = "R"
+run = "plugin recent"
+desc = "Open a recent project"
+
 # smart-paste (yazi-rs/plugins): paste into the hovered directory or CWD.
 [[mgr.prepend_keymap]]
 on = "p"
@@ -115,9 +121,14 @@ run = "plugin fzf"
 desc = "Jump anywhere (fzf)"
 
 [[mgr.prepend_keymap]]
+on = [ "<F4>", "R" ]
+run = "plugin recent"
+desc = "Recent projects"
+
+[[mgr.prepend_keymap]]
 on = [ "<F4>", "Z" ]
 run = "plugin zoxide"
-desc = "Projects you visit often"
+desc = "Folders you visit often"
 
 [[mgr.prepend_keymap]]
 on = [ "<F4>", "f" ]

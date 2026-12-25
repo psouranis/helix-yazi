@@ -4,9 +4,10 @@ Name=Yazi
 GenericName=File Manager
 Comment=Browse files and open them in Helix
 # A Ghostty window with a class of its own, so that it gets its own dock icon.
+# Without a folder it opens the latest project (plugins/recent.yazi).
 # YAZI_WINDOW lets Yazi colour the window's edges like its theme (init.lua).
 # Through zsh, because its PATH is where Helix finds the language servers.
-Exec=ghostty --class=io.github.sxyazi.yazi --working-directory=home --maximize=true -e env YAZI_WINDOW=1 zsh -ic "exec yazi \\"\\$@\\"" yazi %f
+Exec=ghostty --class=io.github.sxyazi.yazi --working-directory=home --maximize=true -e env YAZI_WINDOW=1 zsh -ic "exec yazi \\"\\${@:-\\$(head -n1 \\${XDG_STATE_HOME:-\\$HOME/.local/state}/yazi/recent-projects 2>/dev/null)}\\"" yazi %f
 Icon=yazi
 Terminal=false
 StartupNotify=true

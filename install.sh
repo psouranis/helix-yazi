@@ -109,12 +109,15 @@ link "$repo/helix/languages.toml" "$HOME/.config/helix/languages.toml"
 link "$repo/helix/keys.txt" "$HOME/.config/helix/keys.txt"
 link "$repo/helix/themes" "$HOME/.config/helix/themes"
 link "$repo/ignore" "$HOME/.ignore"
-for f in yazi.toml keymap.toml init.lua theme.toml package.toml glow-catppuccin-mocha.json; do
+for f in yazi.toml keymap.toml init.lua package.toml; do
     link "$repo/yazi/$f" "$HOME/.config/yazi/$f"
 done
 
 echo "==> Yazi plugins and theme (official yazi-rs ones, pinned in package.toml)"
 (cd "$HOME/.config/yazi" && ya pkg install)
+
+echo "==> Yazi themes (F3 picks one)"
+python3 "$repo/yazi/themes.py" "$HOME/.config/yazi"
 
 echo "==> Local Yazi plugins (live search for F2, hidden caches)"
 mkdir -p "$HOME/.config/yazi/plugins"

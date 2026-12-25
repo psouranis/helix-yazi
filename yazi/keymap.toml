@@ -184,6 +184,58 @@ on = [ "<F4>", "?" ]
 run = "help"
 desc = "Every key"
 
+# F3: pick a theme. It changes at once and stays. themes.py has their colours.
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "m" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/mocha-learn.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Catppuccin Mocha"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "d" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/mocha-dark.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Catppuccin Mocha, darker"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "t" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/tokyonight.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Tokyo Night"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "r" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/rose_pine.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Rosé Pine"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "k" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/kanagawa.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Kanagawa"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "a" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/aura-dark.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Aura"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "c" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/carbonfox.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Carbonfox"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "g" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/gruvbox_material_dark_hard.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Gruvbox Material"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "f" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/fleet_dark.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Fleet Dark"
+
+[[mgr.prepend_keymap]]
+on = [ "<F3>", "v" ]
+run = 'shell -- cd ~/.config/yazi && ln -sfn flavors/vesper.yazi/theme.toml theme.toml && ya emit app:theme'
+desc = "Vesper"
+
 # Single Esc closes/cancels any input box (including F2 live search).
 [[input.prepend_keymap]]
 on = "<Esc>"

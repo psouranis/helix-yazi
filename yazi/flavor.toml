@@ -1,10 +1,6 @@
-# Catppuccin Mocha, from the official yazi-rs flavor (pinned in package.toml).
-# Below: only what the flavor leaves out, plus git colours and minimal icons,
-# in the same palette (https://catppuccin.com/palette).
-
-[flavor]
-dark  = "catppuccin-mocha"
-light = "catppuccin-mocha"
+# Yazi's looks. The colours are Catppuccin Mocha's (https://catppuccin.com/palette):
+# themes.py swaps them for each theme's own, so change the look here, once for all
+# themes, and run install.sh. Based on the official yazi-rs/flavors one (MIT).
 
 [app]
 overall = { fg = "#cdd6f4", bg = "#1e1e2e" }
@@ -13,26 +9,96 @@ overall = { fg = "#cdd6f4", bg = "#1e1e2e" }
 cwd            = { fg = "#89b4fa", bold = true }
 border_style   = { fg = "#45475a" }
 symlink_target = { fg = "#7f849c", italic = true }
+find_keyword  = { fg = "#f9e2af", bold = true, italic = true, underline = true }
+find_position = { fg = "#f5c2e7", bg = "reset", bold = true, italic = true }
+marker_copied   = { fg = "#a6e3a1", bg = "#a6e3a1" }
+marker_cut      = { fg = "#f38ba8", bg = "#f38ba8" }
+marker_marked   = { fg = "#94e2d5", bg = "#94e2d5" }
+marker_selected = { fg = "#f9e2af", bg = "#f9e2af" }
+count_copied   = { fg = "#1e1e2e", bg = "#a6e3a1" }
+count_cut      = { fg = "#1e1e2e", bg = "#f38ba8" }
+count_selected = { fg = "#1e1e2e", bg = "#f9e2af" }
 
-# The file under the cursor: its own colour stays, on a purple bar like the
-# selection in Helix.
+# The file under the cursor: its own colour stays, on a bar like the selection
+# in Helix.
 [indicator]
 current = { bg = "#5b4a8a", bold = true }
 parent  = { bg = "#313244", bold = true }
 preview = { bg = "#313244" }
+
+[tabs]
+active   = { fg = "#1e1e2e", bg = "#89b4fa", bold = true }
+inactive = { fg = "#89b4fa", bg = "#313244" }
+
+# The mode has Helix's colours: blue, and orange while selecting.
+[mode]
+normal_main = { fg = "#1e1e2e", bg = "#89b4fa", bold = true }
+normal_alt  = { fg = "#89b4fa", bg = "#313244" }
+select_main = { fg = "#1e1e2e", bg = "#fab387", bold = true }
+select_alt  = { fg = "#fab387", bg = "#313244" }
+unset_main  = { fg = "#1e1e2e", bg = "#f38ba8", bold = true }
+unset_alt   = { fg = "#f38ba8", bg = "#313244" }
+
+[status]
+perm_sep   = { fg = "#7f849c" }
+perm_type  = { fg = "#89b4fa" }
+perm_read  = { fg = "#f9e2af" }
+perm_write = { fg = "#f38ba8" }
+perm_exec  = { fg = "#a6e3a1" }
+progress_label  = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#a6e3a1", bg = "#45475a" }
+progress_error  = { fg = "#f9e2af", bg = "#f38ba8" }
+
+[which]
+border          = { fg = "#89b4fa" }
+cand            = { fg = "#94e2d5" }
+rest            = { fg = "#9399b2" }
+desc            = { fg = "#f5c2e7" }
+separator       = "  "
+separator_style = { fg = "#585b70" }
 
 [confirm]
 border  = { fg = "#89b4fa" }
 title   = { fg = "#89b4fa" }
 btn_yes = { reversed = true }
 
+[spot]
+border   = { fg = "#89b4fa" }
+title    = { fg = "#89b4fa" }
+tbl_col  = { fg = "#94e2d5" }
+tbl_cell = { fg = "#f5c2e7", bg = "#45475a" }
+
+[notify]
+title_info  = { fg = "#a6e3a1" }
+title_warn  = { fg = "#f9e2af" }
+title_error = { fg = "#f38ba8" }
+
+[pick]
+border   = { fg = "#89b4fa" }
+active   = { fg = "#f5c2e7", bold = true }
+inactive = {}
+
+[input]
+border   = { fg = "#89b4fa" }
+title    = {}
+value    = {}
+hint     = { fg = "#7f849c", italic = true }
+selected = { reversed = true }
+
+[cmp]
+border = { fg = "#89b4fa" }
+
+[tasks]
+border  = { fg = "#89b4fa" }
+title   = {}
+hovered = { fg = "#f5c2e7", bold = true }
+
 [help]
 border  = { fg = "#89b4fa" }
 chord   = { fg = "#94e2d5" }
 hovered = { reversed = true, bold = true }
 
-# The flavor's rules, plus broken links, unreadable files and executables
-# (Yazi takes this list whole: it can't be extended).
+# File names by kind.
 [filetype]
 rules = [
 	{ mime = "**/image/*", fg = "#94e2d5" },
@@ -60,8 +126,7 @@ deleted   = { fg = "#f38ba8" }
 updated   = { fg = "#f9e2af" }
 clean     = {}
 
-# Minimal icons (Nerd Font symbols). The default rainbow icon lists are
-# cleared; add entries here to taste.
+# Minimal icons (Nerd Font symbols) instead of Yazi's rainbow ones.
 [icon]
 globs = []
 dirs  = [

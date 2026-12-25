@@ -36,8 +36,8 @@ group = "git"
 # otherwise previews show the terminal's own background as a dark box.
 [[plugin.prepend_previewers]]
 url = "*.md"
-run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-catppuccin-mocha.json" "$1"'
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$(dirname "$(readlink -f "$HOME/.config/yazi/theme.toml")")/glow.json" "$1"'
 
 [[plugin.prepend_previewers]]
 url = "*.markdown"
-run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$HOME/.config/yazi/glow-catppuccin-mocha.json" "$1"'
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$(dirname "$(readlink -f "$HOME/.config/yazi/theme.toml")")/glow.json" "$1"'

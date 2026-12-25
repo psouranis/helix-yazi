@@ -1,0 +1,10 @@
+# mocha-learn on a darker, neutral background.
+inherits = "mocha-learn"
+
+[palette]
+base = "#121212"
+mantle = "#0e0e0e"
+crust = "#0a0a0a"
+surface0 = "#272829"
+cursorline = "#1c1c1f"
+sel_main = "#4b3d75"

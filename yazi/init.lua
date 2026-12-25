@@ -25,7 +25,7 @@ function Linemode:size_and_date()
 	local time = math.floor(self._file.cha.mtime or 0)
 	local format = os.date("%Y", time) == os.date("%Y") and "%d %b %H:%M" or "%d %b  %Y"
 	local date = string.format("  %12s", time > 0 and os.date(format, time) or "")
-	return ui.Line { size, ui.Span(date):fg(self._file.is_hovered and "#cdd6f4" or "#7f849c") }
+	return ui.Line { size, self._file.is_hovered and date or ui.Span(date):style(th.status.perm_sep) }
 end
 
 -- Key hints at the top right. A narrow window shows fewer: the first ones stay.
@@ -34,6 +34,7 @@ local HINTS = {
 	{ "F2", "open file" },
 	{ "S", "find text" },
 	{ "Z", "projects" },
+	{ "F3", "themes" },
 	{ "g l", "lazygit" },
 	{ "!", "terminal" },
 }
@@ -45,8 +46,27 @@ Header:children_add(function(self)
 		if room < 0 then
 			break
 		end
-		spans[#spans + 1] = ui.Span(key):fg("#cba6f7"):bg("#313244"):bold()
-		spans[#spans + 1] = ui.Span(text):fg("#9399b2")
+		spans[#spans + 1] = ui.Span(key):style(th.mode.normal_alt):bold()
+		spans[#spans + 1] = ui.Span(text):style(th.status.perm_sep)
 	end
 	return ui.Line(spans)
 end, 500, Header.RIGHT)
+
+-- In the window of its own (linux/yazi.desktop), the edges get the theme's
+-- background, by the terminal's own code for it (OSC 11). Not in other
+-- terminals: there the colour would stay after Yazi quits.
+if os.getenv("YAZI_WINDOW") then
+	local current
+	Header:children_add(function()
+		local bg = th.app.overall:raw().bg
+		if bg and bg ~= current then
+			current = bg
+			local tty = io.open("/dev/tty", "w")
+			if tty then
+				tty:write("\27]11;" .. bg .. "\27\\")
+				tty:close()
+			end
+		end
+		return ""
+	end, 500, Header.LEFT)
+end

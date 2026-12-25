@@ -30,6 +30,12 @@ url = "*/"
 run = "git"
 group = "git"
 
+# No preview of folders: their contents would jump from the right to the list
+# when you open one.
+[[plugin.prepend_previewers]]
+url = "*/"
+run = "noop"
+
 # Markdown preview with glow, via the official yazi-rs piper plugin
 # (installed with `ya pkg add yazi-rs/plugins:piper`). Uses the official
 # Catppuccin style (github.com/catppuccin/glamour) with its background and no margin:

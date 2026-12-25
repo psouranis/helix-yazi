@@ -39,6 +39,11 @@ run = "plugin toggle-pane min-preview"
 desc = "Show or hide the preview pane"
 
 [[mgr.prepend_keymap]]
+on = "<C-l>"
+run = "plugin toggle-pane min-parent"
+desc = "Show or hide the parent folder on the left"
+
+[[mgr.prepend_keymap]]
 on = "T"
 run = "plugin toggle-pane max-preview"
 desc = "Maximize or restore the preview pane"
@@ -125,6 +130,11 @@ run = "hidden toggle"
 desc = "Hidden files on / off"
 
 [[mgr.prepend_keymap]]
+on = [ "<F4>", "<Backspace>" ]
+run = "leave"
+desc = "Up one folder"
+
+[[mgr.prepend_keymap]]
 on = [ "<F4>", "<Space>" ]
 run = [ "toggle", "arrow 1" ]
 desc = "Select"
@@ -168,6 +178,11 @@ desc = "New tab (1-9 to switch)"
 on = [ "<F4>", "T" ]
 run = "plugin toggle-pane max-preview"
 desc = "Big preview on / off"
+
+[[mgr.prepend_keymap]]
+on = [ "<F4>", "<C-l>" ]
+run = "plugin toggle-pane min-parent"
+desc = "Left column on / off"
 
 [[mgr.prepend_keymap]]
 on = [ "<F4>", "<Tab>" ]

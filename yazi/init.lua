@@ -8,6 +8,10 @@ require("full-border"):setup { set = "rounded" }
 -- Official yazi-rs git plugin: show git status signs in the file list.
 require("git"):setup { order = 1500 }
 
+-- Official yazi-rs toggle-pane plugin: start without the parent folder on the
+-- left, so that opening a folder just fills the same list. C-l shows it.
+require("toggle-pane"):entry("min-parent")
+
 -- Local plugin: caches and the like count as hidden files (`.` shows them).
 -- Lua patterns; the `ignore` file has the same list for Helix, fd and rg.
 require("hide-junk"):setup { "^__pycache__$", "%.py[co]$", "%.egg%-info$", "^node_modules$" }
@@ -26,6 +30,21 @@ function Linemode:size_and_date()
 	local format = os.date("%Y", time) == os.date("%Y") and "%d %b %H:%M" or "%d %b  %Y"
 	local date = string.format("  %12s", time > 0 and os.date(format, time) or "")
 	return ui.Line { size, self._file.is_hovered and date or ui.Span(date):style(th.status.perm_sep) }
+end
+
+-- The path at the top left, with the open folder's name standing out.
+function Header:cwd()
+	local max = self._area.w - self._right_width
+	if max <= 0 then
+		return ""
+	end
+	local path = ya.readable_path(tostring(self._current.cwd)) .. self:flags()
+	path = ui.truncate(path, { max = max, rtl = true })
+	local parents, name = path:match("^(.*/)(.+)$")
+	return ui.Line {
+		ui.Span(parents or ""):style(th.status.perm_sep),
+		ui.Span(name or path):style(th.mgr.cwd),
+	}
 end
 
 -- Key hints at the top right. A narrow window shows fewer: the first ones stay.
